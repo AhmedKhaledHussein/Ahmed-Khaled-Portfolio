@@ -585,10 +585,37 @@ export function getLocalizedContent(language: Language) {
   };
 }
 
+/** A picked language, or "device" to follow the browser's language list. */
+export type LanguageChoice = Language | "device";
+
+const isLanguage = (value: unknown): value is Language => value === "ar" || value === "en";
+
+/** The first supported language the device asks for; English when it asks for neither. */
+const deviceLanguage = (): Language =>
+  (navigator.languages ?? [navigator.language])
+    .map((tag) => tag.slice(0, 2).toLowerCase())
+    .find(isLanguage) ?? "en";
+
+const resolveLanguage = (choice: LanguageChoice) =>
+  choice === "device" ? deviceLanguage() : choice;
+
+function readLanguageChoice(): LanguageChoice {
+  try {
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (isLanguage(saved)) return saved;
+  } catch {
+    // Storage can be unavailable in private or embedded browsing.
+  }
+  return "device";
+}
+
 interface LanguageContextValue {
+  /** The language on screen. */
   language: Language;
+  /** What the visitor picked: a language, or "device". */
+  choice: LanguageChoice;
   dir: "rtl" | "ltr";
-  setLanguage: (language: Language) => void;
+  setChoice: (choice: LanguageChoice) => void;
   t: LocaleCopy;
 }
 
@@ -596,16 +623,19 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("ar");
+  const [choice, setChoiceState] = useState<LanguageChoice>("device");
   const wanted = useRef<Language>("ar");
 
-  // The head script has already read the saved choice and set <html lang>; adopt it before paint.
+  // The head script has already settled the language and set <html lang>; adopt it before paint.
   useLayoutEffect(() => {
     const initial: Language = document.documentElement.lang === "en" ? "en" : "ar";
+    const asked = new URLSearchParams(window.location.search).get("lang");
     wanted.current = initial;
     setLanguageState(initial);
+    setChoiceState(isLanguage(asked) ? asked : readLanguageChoice());
   }, []);
 
-  const setLanguage = useCallback((next: Language) => {
+  const show = useCallback((next: Language) => {
     wanted.current = next;
     // The other language's type is fetched first, so the text never appears in a stand-in font.
     void ensureFonts(next).then(() => {
@@ -614,13 +644,30 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       html.lang = next;
       html.dir = next === "ar" ? "rtl" : "ltr";
       setLanguageState(next);
+    });
+  }, []);
+
+  const setChoice = useCallback(
+    (next: LanguageChoice) => {
+      setChoiceState(next);
+      show(resolveLanguage(next));
       try {
-        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
+        if (next === "device") window.localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+        else window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
       } catch {
         // Language switching remains available when storage is blocked.
       }
-    });
-  }, []);
+    },
+    [show],
+  );
+
+  // While following the device, change with it.
+  useEffect(() => {
+    if (choice !== "device") return;
+    const follow = () => show(deviceLanguage());
+    window.addEventListener("languagechange", follow);
+    return () => window.removeEventListener("languagechange", follow);
+  }, [choice, show]);
 
   useEffect(() => {
     document.documentElement.dataset["language"] = language;
@@ -629,11 +676,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo<LanguageContextValue>(
     () => ({
       language,
+      choice,
       dir: language === "ar" ? "rtl" : "ltr",
-      setLanguage,
+      setChoice,
       t: dictionaries[language],
     }),
-    [language, setLanguage],
+    [language, choice, setChoice],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

@@ -1,27 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Languages, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Languages, Menu, MonitorSmartphone, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/i18n/language";
+import { getCinemaCopy } from "@/i18n/cinema-copy";
 import { lockScroll } from "./engine";
 import { Logo } from "./logo";
+import { PreferenceMenu } from "./preference-menu";
 
 const ids = ["projects", "about", "services", "timeline", "work", "awards"] as const;
 
 export function Nav() {
-  const { language, setLanguage, t } = useLanguage();
-  const { isDark, toggleTheme } = useTheme();
+  const { language, choice: languageChoice, setChoice: setLanguage, t } = useLanguage();
+  const { theme, choice: themeChoice, setChoice: setTheme } = useTheme();
+  const copy = getCinemaCopy(language).preferences;
   const bar = useRef<HTMLElement>(null);
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
   const arabic = language === "ar";
-  const languageLabel = arabic ? "Switch to English" : "التبديل إلى العربية";
-  const themeLabel = arabic
-    ? isDark
-      ? "تفعيل الوضع الفاتح"
-      : "تفعيل الوضع الداكن"
-    : isDark
-      ? "Switch to light theme"
-      : "Switch to dark theme";
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 60);
@@ -79,24 +74,38 @@ export function Nav() {
         ))}
       </nav>
       <div className="nav__actions">
-        <button
-          type="button"
-          className="nav__icon"
-          onClick={() => setLanguage(arabic ? "en" : "ar")}
-          aria-label={languageLabel}
-          title={languageLabel}
-        >
-          <Languages aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="nav__icon"
-          onClick={toggleTheme}
-          aria-label={themeLabel}
-          title={themeLabel}
-        >
-          {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-        </button>
+        <PreferenceMenu
+          label={copy.language}
+          icon={<Languages aria-hidden="true" />}
+          value={languageChoice}
+          onChange={setLanguage}
+          options={[
+            {
+              value: "device",
+              label: copy.device,
+              hint: languageChoice === "device" ? (arabic ? "العربية" : "English") : undefined,
+              icon: <MonitorSmartphone aria-hidden="true" />,
+            },
+            { value: "ar", label: "العربية", lang: "ar", icon: <i aria-hidden="true">ع</i> },
+            { value: "en", label: "English", lang: "en", icon: <i aria-hidden="true">A</i> },
+          ]}
+        />
+        <PreferenceMenu
+          label={copy.theme}
+          icon={theme === "dark" ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
+          value={themeChoice}
+          onChange={setTheme}
+          options={[
+            {
+              value: "device",
+              label: copy.device,
+              hint: themeChoice === "device" ? copy[theme] : undefined,
+              icon: <MonitorSmartphone aria-hidden="true" />,
+            },
+            { value: "light", label: copy.light, icon: <Sun aria-hidden="true" /> },
+            { value: "dark", label: copy.dark, icon: <Moon aria-hidden="true" /> },
+          ]}
+        />
         <a className="nav__cta" href="#contact">
           {t.nav.hire}
           <ArrowUpRight aria-hidden="true" />

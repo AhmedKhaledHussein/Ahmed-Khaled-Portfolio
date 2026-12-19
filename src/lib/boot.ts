@@ -1,13 +1,15 @@
 /**
  * Decides, before first paint, which theme and which language the visitor gets, and requests
  * only the files that choice needs. Switching later fetches the other set on demand.
+ * A saved choice wins; without one, both follow the device.
  */
 import darkCss from "../themes/dark.css?url&no-inline";
 import lightCss from "../themes/light.css?url&no-inline";
 import arabicCss from "../fonts/arabic.css?url&no-inline";
 import { DEFAULT_THEME, THEME_STORAGE_KEY, type ThemeName } from "@/config/theme";
 
-export const LANGUAGE_STORAGE_KEY = "ahmed-portfolio-language";
+/** Holds only a language the visitor picked. (An older key was also written without a choice.) */
+export const LANGUAGE_STORAGE_KEY = "ahmed-portfolio-language-choice";
 type Language = "ar" | "en";
 
 const themeFiles: Record<ThemeName, string> = { dark: darkCss, light: lightCss };
@@ -20,11 +22,12 @@ const fontFiles: Record<Language, string> = {
 export const fallbackStyles = [themeFiles[DEFAULT_THEME], fontFiles.ar];
 
 /** Runs inline in the head. document.write keeps the theme file render-blocking, so no flash. */
-const BOOT = `(function(themes,fonts,defaultTheme,themeKey,languageKey){
+const BOOT = `(function(themes,fonts,themeKey,languageKey){
 var h=document.documentElement;
 function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
-var t=read(themeKey);if(!themes[t])t=defaultTheme;
-var l=new URLSearchParams(location.search).get("lang");if(!fonts[l])l=read(languageKey);if(!fonts[l])l="ar";
+var t=read(themeKey);if(!themes[t])t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+var l=new URLSearchParams(location.search).get("lang");if(!fonts[l])l=read(languageKey);
+if(!fonts[l]){l="en";var n=navigator.languages||[navigator.language];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(fonts[c]){l=c;break}}}
 h.setAttribute("data-theme",t);h.classList.toggle("dark",t==="dark");h.style.colorScheme=t;
 h.lang=l;h.dir=l==="ar"?"rtl":"ltr";h.setAttribute("data-boot","pending");
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){h.setAttribute("data-intro","play");h.setAttribute("data-held","")}
@@ -38,7 +41,7 @@ var k=document.createElement("link");k.rel="stylesheet";k.id="fonts-en";k.href=f
 })`;
 
 export const bootScript = () =>
-  `${BOOT}(${[themeFiles, fontFiles, DEFAULT_THEME, THEME_STORAGE_KEY, LANGUAGE_STORAGE_KEY]
+  `${BOOT}(${[themeFiles, fontFiles, THEME_STORAGE_KEY, LANGUAGE_STORAGE_KEY]
     .map((value) => JSON.stringify(value))
     .join()})`;
 

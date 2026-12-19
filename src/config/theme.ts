@@ -6,6 +6,8 @@
 import { COLORS } from "./colors";
 
 export type ThemeName = "dark" | "light";
+/** A picked theme, or "device" to follow the system setting. */
+export type ThemeChoice = ThemeName | "device";
 
 export type ThemeVars = {
   "--background": string;
@@ -120,5 +122,6 @@ export const THEMES: Record<ThemeName, ThemeVars> = {
   },
 };
 
+/** Used for the server HTML and for visitors without JavaScript. Everyone else follows the device. */
 export const DEFAULT_THEME: ThemeName = "dark";
 export const THEME_STORAGE_KEY = "dr-theme";

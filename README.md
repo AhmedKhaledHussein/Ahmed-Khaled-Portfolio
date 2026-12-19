@@ -169,7 +169,8 @@ The scroll effects run on a small motion engine written for this site.
 
 - **Opening sequence.** The logo is drawn in outline, fills with colour, then flies into the navigation bar.
 - **Two languages.** Arabic reads right to left and English left to right, each with its own typefaces.
-- **Two themes.** Dark and light, remembered between visits.
+- **Two themes.** Dark and light.
+- **Follows the device.** Theme and language match the visitor's device until they pick their own, which is then remembered.
 - **Scroll-driven motion.** Project cards stack, headline type travels with the page, and certificate previews follow the pointer.
 - **Light to load.** Only the chosen theme and typeface are downloaded, and motion rests while it is off screen.
 - **Accessible.** Works with a keyboard and respects the reduced-motion setting.

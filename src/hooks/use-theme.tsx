@@ -9,70 +9,78 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { DEFAULT_THEME, THEME_STORAGE_KEY, type ThemeName } from "@/config/theme";
+import { DEFAULT_THEME, THEME_STORAGE_KEY, type ThemeChoice, type ThemeName } from "@/config/theme";
 import { ensureTheme } from "@/lib/boot";
-import { applyTheme, isTheme, readTheme } from "@/lib/theme";
+import { applyTheme, onDeviceTheme, readThemeChoice, resolveTheme } from "@/lib/theme";
 
 type ThemeContextValue = {
+  /** The theme on screen. */
   theme: ThemeName;
-  isDark: boolean;
-  toggleTheme: () => void;
-  setTheme: (theme: ThemeName) => void;
+  /** What the visitor picked: a theme, or "device" to follow the system. */
+  choice: ThemeChoice;
+  setChoice: (choice: ThemeChoice) => void;
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // Match SSR first; the head script has already applied the saved appearance.
-  const [theme, setThemeState] = useState<ThemeName>(DEFAULT_THEME);
-  const current = useRef<ThemeName>(DEFAULT_THEME);
+  // Match SSR first; the head script has already applied the right appearance.
+  const [theme, setTheme] = useState<ThemeName>(DEFAULT_THEME);
+  const [choice, setChoiceState] = useState<ThemeChoice>("device");
+  const wanted = useRef<ThemeName>(DEFAULT_THEME);
+
+  const show = useCallback((next: ThemeName) => {
+    wanted.current = next;
+    // The other theme's stylesheet is fetched the first time it is needed.
+    void ensureTheme(next).then(() => {
+      if (wanted.current !== next) return;
+      applyTheme(next);
+      setTheme(next);
+    });
+  }, []);
 
   useLayoutEffect(() => {
-    const initial = readTheme();
-    current.current = initial;
-    applyTheme(initial);
-    setThemeState(initial);
-  }, []);
+    const saved = readThemeChoice();
+    const initial = resolveTheme(saved);
+    wanted.current = initial;
+    setChoiceState(saved);
+    setTheme(initial);
+    show(initial);
+  }, [show]);
 
-  const setTheme = useCallback((next: ThemeName) => {
-    current.current = next;
-    // The other theme's stylesheet is fetched the first time it is chosen.
-    void ensureTheme(next).then(() => {
-      if (current.current !== next) return;
-      applyTheme(next);
-      setThemeState(next);
-    });
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // The switch still works for this page when persistence is blocked.
-    }
-  }, []);
+  const setChoice = useCallback(
+    (next: ThemeChoice) => {
+      setChoiceState(next);
+      show(resolveTheme(next));
+      try {
+        if (next === "device") window.localStorage.removeItem(THEME_STORAGE_KEY);
+        else window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // The choice still works for this page when persistence is blocked.
+      }
+    },
+    [show],
+  );
 
-  const toggleTheme = useCallback(() => {
-    setTheme(current.current === "dark" ? "light" : "dark");
-  }, [setTheme]);
+  // While following the device, change with it.
+  useEffect(
+    () => (choice === "device" ? onDeviceTheme(() => show(resolveTheme("device"))) : undefined),
+    [choice, show],
+  );
 
+  // Keep other open tabs in step.
   useEffect(() => {
     const sync = (event: StorageEvent) => {
       if (event.key !== THEME_STORAGE_KEY && event.key !== null) return;
-      const next = isTheme(event.newValue) ? event.newValue : DEFAULT_THEME;
-      current.current = next;
-      void ensureTheme(next).then(() => {
-        if (current.current !== next) return;
-        applyTheme(next);
-        setThemeState(next);
-      });
+      const next = readThemeChoice();
+      setChoiceState(next);
+      show(resolveTheme(next));
     };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, []);
+  }, [show]);
 
-  const value = useMemo<ThemeContextValue>(
-    () => ({ theme, isDark: theme === "dark", toggleTheme, setTheme }),
-    [theme, toggleTheme, setTheme],
-  );
-
+  const value = useMemo(() => ({ theme, choice, setChoice }), [theme, choice, setChoice]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

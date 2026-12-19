@@ -3,6 +3,13 @@ import type { Language } from "./language";
 
 const copy = {
   ar: {
+    preferences: {
+      theme: "المظهر",
+      language: "اللغة",
+      device: "حسب الجهاز",
+      dark: "داكن",
+      light: "فاتح",
+    },
     alsoLabel: "وأعمل بـ",
     notes: { study: "الدراسة", place: "الموقع", focus: "التركيز" },
     panelReady: "متاح",
@@ -19,6 +26,13 @@ const copy = {
     hello: "يسعدني دائمًا التعرف على أفكار جديدة وفرص مناسبة.",
   },
   en: {
+    preferences: {
+      theme: "Theme",
+      language: "Language",
+      device: "Match device",
+      dark: "Dark",
+      light: "Light",
+    },
     alsoLabel: "Works with",
     notes: { study: "Studying", place: "Based in", focus: "Focus" },
     panelReady: "Open",
