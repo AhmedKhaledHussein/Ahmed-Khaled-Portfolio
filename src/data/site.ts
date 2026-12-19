@@ -188,14 +188,13 @@ export const experience = [
   },
 ];
 
-export const projects: Array<{ title: string; description: string; image: string; websiteUrl: string; technologies: string[]; sourceUrl?: string; sourceOnly?: boolean }> = [
+export const projects = [
   {
     title: "FOX Cinema 3D",
     description:
       "Immersive cinema experience featuring movie discovery, cinema browsing, showtime selection and interactive seat booking.",
     image: "/images/projects/project-fox-cinema.jpg",
     websiteUrl: "https://foxcinema-3d.vercel.app/#/home",
-    sourceUrl: "https://github.com/AhmedKhaledHussein/Fox-cinema-3D",
     technologies: ["HTML", "CSS", "JavaScript", "Three.js", "TMDb API", "Vercel"],
   },
   {
@@ -204,7 +203,6 @@ export const projects: Array<{ title: string; description: string; image: string
       "Bilingual opportunity platform connecting students with verified scholarships, courses, training, jobs, competitions and programs.",
     image: "https://forrsa.vercel.app/brand/symbol.svg",
     websiteUrl: "https://forrsa.vercel.app",
-    sourceUrl: "https://github.com/AhmedKhaledHussein/FORSA",
     technologies: ["Next.js 16", "React 19", "Supabase", "PostgreSQL", "PWA", "Vercel"],
   },
   {
@@ -213,7 +211,6 @@ export const projects: Array<{ title: string; description: string; image: string
       "Responsive website testing workspace for previewing, comparing and diagnosing multiple browser viewports in one place.",
     image: "https://vewport.vercel.app/brand/mark.svg",
     websiteUrl: "https://vewport.vercel.app",
-    sourceUrl: "https://github.com/AhmedKhaledHussein/Vewport",
     technologies: ["JavaScript", "Vite", "Playwright", "Electron", "Node.js"],
   },
   {
@@ -230,40 +227,7 @@ export const projects: Array<{ title: string; description: string; image: string
       "Academic progress tracking dashboard and smart study roadmap for Arab Open University students.",
     image: "/images/projects/project-aou-planner.png",
     websiteUrl: "https://aou-planner.vercel.app",
-    sourceUrl: "https://github.com/AhmedKhaledHussein/aou-planner",
     technologies: ["Next.js", "TypeScript", "Tailwind", "CSS", "JavaScript"],
-  },
-  {
-    title: "Abeer Alkulood — عطور عبير الخلود",
-    description: "An Arabic RTL fragrance storefront concept with product presentation, shopping-cart interactions, and responsive design.",
-    image: "https://raw.githubusercontent.com/AhmedKhaledHussein/abeer-alkulood/main/img/Logo.png",
-    websiteUrl: "https://github.com/AhmedKhaledHussein/abeer-alkulood",
-    sourceOnly: true,
-    technologies: ["HTML", "CSS", "JavaScript", "Arabic RTL"],
-  },
-  {
-    title: "Mat3amna — Restaurant Website",
-    description: "An Arabic restaurant landing page concept with menu-oriented content, responsive navigation, and scroll animations.",
-    image: "https://raw.githubusercontent.com/AhmedKhaledHussein/restaurant-project/main/IMG/pngwing.com.png",
-    websiteUrl: "https://github.com/AhmedKhaledHussein/restaurant-project",
-    sourceOnly: true,
-    technologies: ["HTML", "CSS", "JavaScript", "AOS"],
-  },
-  {
-    title: "Lando — SaaS Landing Page",
-    description: "A clean SaaS-style landing page concept with a product hero, calls to action, and responsive visual layout.",
-    image: "https://raw.githubusercontent.com/AhmedKhaledHussein/lando/main/images/ggg.png",
-    websiteUrl: "https://github.com/AhmedKhaledHussein/lando",
-    sourceOnly: true,
-    technologies: ["HTML", "CSS", "Responsive Design"],
-  },
-  {
-    title: "Ahmed Khaled — Profile Website",
-    description: "An earlier personal profile website presenting services, portfolio highlights, and contact pathways.",
-    image: "https://raw.githubusercontent.com/AhmedKhaledHussein/Profile-Ahmed-Khaled/main/images/logo.png",
-    websiteUrl: "https://github.com/AhmedKhaledHussein/Profile-Ahmed-Khaled",
-    sourceOnly: true,
-    technologies: ["HTML", "CSS", "JavaScript"],
   },
   {
     title: "Scented Realms",
