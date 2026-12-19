@@ -188,7 +188,7 @@ export const experience = [
   },
 ];
 
-export const projects = [
+export const projects: Array<{ title: string; description: string; image: string; websiteUrl: string; technologies: string[]; sourceUrl?: string; sourceOnly?: boolean }> = [
   {
     title: "FOX Cinema 3D",
     description:
