@@ -21,7 +21,7 @@ export function Projects() {
     kind: copy.kinds[index],
     stack: project.technologies,
     url: project.websiteUrl,
-    image: project.image.replace(/\.\w+$/, ""),
+    image: project.image.startsWith("http") ? project.image : project.image.replace(/\.\w+$/, ""),
   }));
 
   useEffect(() => {
@@ -124,8 +124,8 @@ export function Projects() {
               <div className="project__visual">
                 <div className="project__shot">
                   <img
-                    src={`${card.image}-1500.webp`}
-                    srcSet={`${card.image}-800.webp 800w, ${card.image}-1500.webp 1500w`}
+                    src={card.image.startsWith("http") ? card.image : `${card.image}-1500.webp`}
+                    srcSet={card.image.startsWith("http") ? undefined : `${card.image}-800.webp 800w, ${card.image}-1500.webp 1500w`}
                     sizes="(max-width: 860px) 100vw, 64vw"
                     alt={card.title}
                     width={1500}
