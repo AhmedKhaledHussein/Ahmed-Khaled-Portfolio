@@ -195,9 +195,24 @@ export const projects = [
       "Immersive cinema experience featuring movie discovery, cinema browsing, showtime selection and interactive seat booking.",
     image: "/images/projects/project-fox-cinema.jpg",
     websiteUrl: "https://foxcinema-3d.vercel.app/#/home",
-    technologies: ["React", "TypeScript", "3D UI", "Responsive Design"],
+    technologies: ["HTML", "CSS", "JavaScript", "Three.js", "TMDb API", "Vercel"],
   },
-
+  {
+    title: "FORSA — فرصة",
+    description:
+      "Bilingual opportunity platform connecting students with verified scholarships, courses, training, jobs, competitions and programs.",
+    image: "https://forrsa.vercel.app/brand/symbol.svg",
+    websiteUrl: "https://forrsa.vercel.app",
+    technologies: ["Next.js 16", "React 19", "Supabase", "PostgreSQL", "PWA", "Vercel"],
+  },
+  {
+    title: "Vewport",
+    description:
+      "Responsive website testing workspace for previewing, comparing and diagnosing multiple browser viewports in one place.",
+    image: "https://vewport.vercel.app/brand/mark.svg",
+    websiteUrl: "https://vewport.vercel.app",
+    technologies: ["JavaScript", "Vite", "Playwright", "Electron", "Node.js"],
+  },
   {
     title: "BRGHR Restaurant Website",
     description:
@@ -217,19 +232,10 @@ export const projects = [
   {
     title: "Scented Realms",
     description:
-      "A production-ready luxury perfume e-commerce website with interactive 3D elements and modern animations.",
+      "A luxury perfume e-commerce concept with immersive visual design, interactive 3D details and motion.",
     image: "/images/projects/project-scented-realms.png",
     websiteUrl: "https://scented-realms.vercel.app",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Three.js",
-      "Framer Motion",
-      "GSAP",
-      "Shadcn/UI",
-    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "Motion", "GSAP"],
   },
 ];
 
