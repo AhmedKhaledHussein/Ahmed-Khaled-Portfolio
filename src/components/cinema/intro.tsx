@@ -17,6 +17,9 @@ export function Intro() {
     const mark = node?.querySelector<SVGSVGElement>(".intro__mark");
     if (!node || !mark || html.dataset["intro"] !== "play") return;
     let cancelled = false;
+    // Lay the page out now, behind the curtain, so its fonts are requested before we wait for them.
+    html.removeAttribute("data-held");
+    void document.body.offsetHeight;
 
     const open = async () => {
       const drawn = mark.getAnimations({ subtree: true }).map((animation) => animation.finished);

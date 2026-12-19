@@ -27,8 +27,8 @@ var t=read(themeKey);if(!themes[t])t=defaultTheme;
 var l=new URLSearchParams(location.search).get("lang");if(!fonts[l])l=read(languageKey);if(!fonts[l])l="ar";
 h.setAttribute("data-theme",t);h.classList.toggle("dark",t==="dark");h.style.colorScheme=t;
 h.lang=l;h.dir=l==="ar"?"rtl":"ltr";h.setAttribute("data-boot","pending");
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)h.setAttribute("data-intro","play");
-setTimeout(function(){if(h.getAttribute("data-boot")!=="pending")return;h.setAttribute("data-boot","expired");h.removeAttribute("data-intro")},6000);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){h.setAttribute("data-intro","play");h.setAttribute("data-held","")}
+setTimeout(function(){if(h.getAttribute("data-boot")!=="pending")return;h.setAttribute("data-boot","expired");h.removeAttribute("data-intro");h.removeAttribute("data-held")},6000);
 function sheet(id,href){return '<link rel="stylesheet" id="'+id+'" href="'+href+'">'}
 function font(w){return '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/thmanyah/thmanyah-'+w+'.woff2">'}
 document.write(sheet("theme-"+t,themes[t]));

@@ -188,11 +188,15 @@ export const experience = [
   },
 ];
 
+/** Everything about a project lives in its own entry, so adding or removing one is a single edit. */
 export const projects = [
   {
     title: "FOX Cinema 3D",
     description:
       "Immersive cinema experience featuring movie discovery, cinema browsing, showtime selection and interactive seat booking.",
+    descriptionAr:
+      "تجربة سينما غامرة: استكشاف الأفلام، وتصفّح دور العرض، واختيار المواعيد، وحجز المقاعد تفاعليًا.",
+    kind: { en: "Cinema experience", ar: "تجربة سينما" },
     image: "/images/projects/project-fox-cinema.jpg",
     websiteUrl: "https://foxcinema-3d.vercel.app/#/home",
     technologies: ["HTML", "CSS", "JavaScript", "Three.js", "TMDb API", "Vercel"],
@@ -201,6 +205,8 @@ export const projects = [
     title: "BRGHR Restaurant Website",
     description:
       "Modern restaurant ordering platform with real-time order tracking and admin dashboard.",
+    descriptionAr: "منصة طلب مطاعم حديثة مع تتبع مباشر للطلبات ولوحة إدارة.",
+    kind: { en: "Restaurant platform", ar: "منصة مطعم" },
     image: "/images/projects/project-brghr.png",
     websiteUrl: "https://brghr.vercel.app",
     technologies: ["React", "TypeScript", "MongoDB", "Tailwind"],
@@ -209,6 +215,8 @@ export const projects = [
     title: "AOU Computer Science Study Planner",
     description:
       "Academic progress tracking dashboard and smart study roadmap for Arab Open University students.",
+    descriptionAr: "لوحة لمتابعة التقدم الأكاديمي وخطة دراسة ذكية لطلاب الجامعة العربية المفتوحة.",
+    kind: { en: "Study planner", ar: "مخطط دراسي جامعي" },
     image: "/images/projects/project-aou-planner.png",
     websiteUrl: "https://aou-planner.vercel.app",
     technologies: ["Next.js", "TypeScript", "Tailwind", "CSS", "JavaScript"],
@@ -217,6 +225,8 @@ export const projects = [
     title: "Scented Realms",
     description:
       "A luxury perfume e-commerce concept with immersive visual design, interactive 3D details and motion.",
+    descriptionAr: "متجر عطور فاخر جاهز للإنتاج، بعناصر ثلاثية الأبعاد وحركة تفاعلية.",
+    kind: { en: "Luxury e-commerce", ar: "متجر عطور فاخر" },
     image: "/images/projects/project-scented-realms.png",
     websiteUrl: "https://scented-realms.vercel.app",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "Motion", "GSAP"],

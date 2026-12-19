@@ -1,7 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { getLocalizedContent, useLanguage } from "@/i18n/language";
-import { getCinemaCopy } from "@/i18n/cinema-copy";
 import { clamp, onFrame, useDevice } from "./engine";
 import { Split } from "./reveal";
 
@@ -10,15 +9,14 @@ const tones = ["ivory", "signal", "teal", "amber"] as const;
 /** Case-study cards that pin and stack: each new project slides over the one before it. */
 export function Projects() {
   const { language, t } = useLanguage();
-  const copy = getCinemaCopy(language);
   const { projects } = getLocalizedContent(language);
   const { reduced, wide, fine } = useDevice();
   const deck = useRef<HTMLOListElement>(null);
 
-  const cards = projects.map((project, index) => ({
+  const cards = projects.map((project) => ({
     title: project.title,
     body: project.description,
-    kind: copy.kinds[index],
+    kind: project.kind,
     stack: project.technologies,
     url: project.websiteUrl,
     image: project.image.startsWith("http") ? project.image : project.image.replace(/\.\w+$/, ""),
@@ -91,7 +89,11 @@ export function Projects() {
       <ol className="deck" ref={deck}>
         {cards.map((card, index) => (
           <li key={index} style={{ "--i": index } as CSSProperties}>
-            <article className="project" data-tone={tones[index]} onPointerMove={onPointerMove}>
+            <article
+              className="project"
+              data-tone={tones[index % tones.length]}
+              onPointerMove={onPointerMove}
+            >
               <i className="project__light" aria-hidden="true" />
               <div className="project__text">
                 <p className="project__meta">
@@ -125,7 +127,11 @@ export function Projects() {
                 <div className="project__shot">
                   <img
                     src={card.image.startsWith("http") ? card.image : `${card.image}-1500.webp`}
-                    srcSet={card.image.startsWith("http") ? undefined : `${card.image}-800.webp 800w, ${card.image}-1500.webp 1500w`}
+                    srcSet={
+                      card.image.startsWith("http")
+                        ? undefined
+                        : `${card.image}-800.webp 800w, ${card.image}-1500.webp 1500w`
+                    }
                     sizes="(max-width: 860px) 100vw, 64vw"
                     alt={card.title}
                     width={1500}

@@ -3,7 +3,6 @@ import type { Language } from "./language";
 
 const copy = {
   ar: {
-    kinds: ["تجربة سينما", "منصة فرص", "أداة اختبار المواقع", "منصة مطعم", "مخطط دراسي جامعي", "متجر عطور فاخر"],
     alsoLabel: "وأعمل بـ",
     notes: { study: "الدراسة", place: "الموقع", focus: "التركيز" },
     panelReady: "متاح",
@@ -20,7 +19,6 @@ const copy = {
     hello: "يسعدني دائمًا التعرف على أفكار جديدة وفرص مناسبة.",
   },
   en: {
-    kinds: ["Cinema experience", "Opportunity platform", "Responsive testing tool", "Restaurant platform", "Study planner", "Luxury e-commerce"],
     alsoLabel: "Works with",
     notes: { study: "Studying", place: "Based in", focus: "Focus" },
     panelReady: "Open",

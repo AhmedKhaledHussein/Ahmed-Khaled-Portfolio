@@ -245,6 +245,12 @@ html[data-intro="open"] .intro__half:nth-child(2) {
     opacity: 0;
   }
 }
+/* While the outline is drawn the covered page is not laid out: the first paint stays quick, and
+   text is measured once, in its real font. The stand-in height keeps a restored scroll position. */
+html[data-held] .cinema main > section {
+  content-visibility: hidden;
+  contain-intrinsic-height: 2200px;
+}
 /* The page holds its own entrance until the curtain opens, and the flying mark lands as the logo. */
 html[data-intro="play"]
   .cinema

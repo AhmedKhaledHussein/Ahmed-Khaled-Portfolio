@@ -176,12 +176,6 @@ const dictionaries = {
       kicker: "مختارات من عملي",
       title: "المشاريع",
       intro: "منتجات رقمية بنيتها من الفكرة إلى التجربة النهائية.",
-      descriptions: [
-        "تجربة سينما غامرة: استكشاف الأفلام، وتصفّح دور العرض، واختيار المواعيد، وحجز المقاعد تفاعليًا.",
-        "منصة طلب مطاعم حديثة مع تتبع مباشر للطلبات ولوحة إدارة.",
-        "لوحة لمتابعة التقدم الأكاديمي وخطة دراسة ذكية لطلاب الجامعة العربية المفتوحة.",
-        "متجر عطور فاخر جاهز للإنتاج، بعناصر ثلاثية الأبعاد وحركة تفاعلية.",
-      ],
       visit: "عرض المشروع",
       tools: "الأدوات التي أستخدمها",
       toolHint: "اضغط أو مرّر لرؤية التقنيات",
@@ -430,14 +424,6 @@ const dictionaries = {
       kicker: "Selected work",
       title: "Projects",
       intro: "Digital products built from the first idea to the finished experience.",
-      descriptions: [
-        "Immersive cinema experience with movie discovery, cinema browsing, and a procedural 3D auditorium with a demo booking flow.",
-        "A bilingual opportunity platform for discovering verified scholarships, courses, training, jobs, competitions, and programs.",
-        "A responsive website testing workspace for comparing and diagnosing multiple browser viewports.",
-        "Modern restaurant ordering platform with real-time order tracking and an admin dashboard.",
-        "Academic progress dashboard and study roadmap for Arab Open University students.",
-        "A luxury perfume e-commerce concept with immersive visual design, interactive 3D details, and motion.",
-      ],
       visit: "View project",
       tools: "Tools I work with",
       toolHint: "Hover or tap to explore technologies",
@@ -585,11 +571,11 @@ export function getLocalizedContent(language: Language) {
         ? { ...item, text: dictionaries.ar.timeline.milestones[index] ?? item.text }
         : item,
     ),
-    projects: sourceProjects.map((item, index) =>
-      language === "ar"
-        ? { ...item, description: dictionaries.ar.projects.descriptions[index] ?? item.description }
-        : item,
-    ),
+    projects: sourceProjects.map(({ descriptionAr, kind, ...item }) => ({
+      ...item,
+      kind: kind[language],
+      description: language === "ar" ? descriptionAr : item.description,
+    })),
     certificates: sourceCertificates.map((item, index) =>
       language === "ar" ? { ...item, ...dictionaries.ar.awards.entries[index] } : item,
     ),
