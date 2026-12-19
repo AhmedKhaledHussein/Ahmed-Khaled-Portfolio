@@ -21,6 +21,8 @@ export function Projects() {
     kind: copy.kinds[index],
     stack: project.technologies,
     url: project.websiteUrl,
+    sourceUrl: project.sourceUrl,
+    sourceOnly: project.sourceOnly === true,
     image: project.image.startsWith("http") ? project.image : project.image.replace(/\.\w+$/, ""),
   }));
 
@@ -115,11 +117,17 @@ export function Projects() {
                   rel="noopener noreferrer"
                   aria-label={`${t.projects.visit}: ${card.title}`}
                 >
-                  {t.projects.visit}
+                  {card.sourceOnly ? t.projects.source : t.projects.visit}
                   <span aria-hidden="true">
                     <ArrowUpRight />
                   </span>
                 </a>
+                {card.sourceUrl && !card.sourceOnly && (
+                  <a className="project__link project__link--source" href={card.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {t.projects.source}
+                    <span aria-hidden="true"><ArrowUpRight /></span>
+                  </a>
+                )}
               </div>
               <div className="project__visual">
                 <div className="project__shot">
