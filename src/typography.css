@@ -1,5 +1,6 @@
-/* One family throughout: the original thmanyah serif display files, already
-   used for this portfolio's headings, now served locally at every weight. */
+/* Arabic is always Thmanyah, served locally at every weight. Latin is Geist, with
+   Instrument Serif italic for accents and Geist Mono for small labels. The Latin faces have
+   no Arabic glyphs, so each stack hands Arabic over to Thmanyah on its own. */
 @font-face {
   font-family: "Thmanyah";
   src: url("/fonts/thmanyah/thmanyah-300.woff2") format("woff2");
@@ -36,13 +37,26 @@
   font-display: swap;
 }
 
-/* The legacy serif/sans/mono tokens intentionally point to the same family.
-   Tailwind utilities and native controls follow it too. */
 :root {
-  --font-primary: "Thmanyah";
-  --font-sans: var(--font-primary);
-  --font-serif: var(--font-primary);
-  --font-mono: var(--font-primary);
+  --font-arabic: "Thmanyah";
+  --font-sans: "Geist", var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", var(--font-arabic), Georgia, serif;
+  --font-mono: "Geist Mono", var(--font-arabic), ui-monospace, Menlo, monospace;
+
+  --track-hero: -0.058em;
+  --track-title: -0.045em;
+  --track-label: 0.14em;
+  --lead-hero: 0.92;
+  --lead-title: 0.98;
+}
+
+/* Arabic letters join, so they take no tracking, and they need taller lines. */
+html:lang(ar) {
+  --track-hero: 0;
+  --track-title: 0;
+  --track-label: 0;
+  --lead-hero: 1.2;
+  --lead-title: 1.22;
 }
 
 body,
@@ -50,43 +64,9 @@ button,
 input,
 textarea,
 select,
-option,
-code,
-pre,
-kbd,
-samp,
 ::placeholder {
-  font-family: var(--font-primary);
-  font-feature-settings:
-    "ss01" 1,
-    "kern" 1,
-    "liga" 1;
-  font-kerning: normal;
-}
-
-/* Arabic's joins and stylistic extensions need natural spacing. Keep explicit
-   Latin fragments (project names, addresses and URLs) in their own direction. */
-html:lang(ar) body {
-  letter-spacing: normal;
-}
-html:lang(ar) .portfolio :not([dir="ltr"]):not([dir="ltr"] *) {
-  letter-spacing: normal;
-}
-
-/* Group and heading styles inherit this as well as body copy and controls.
-   ss01 selects the font's own extended glyphs without altering the text. */
-.portfolio,
-.portfolio * {
-  font-feature-settings:
-    "ss01" 1,
-    "kern" 1,
-    "liga" 1;
-}
-
-.timeline-period__arrow {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  margin-inline-end: 0.35em;
-  vertical-align: -0.12em;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11", "kern", "liga";
+  /* No fake slant on Arabic: the italic accent exists only in Latin. */
+  font-synthesis: none;
 }

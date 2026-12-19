@@ -1,12 +1,16 @@
 import type { CSSProperties } from "react";
 import { ChartNoAxesCombined, FileText, Search, Sparkles } from "lucide-react";
 import {
+  siCss,
+  siFastapi,
   siFigma,
   siFramer,
   siGit,
   siGithub,
   siGsap,
+  siJavascript,
   siMeta,
+  siMongodb,
   siNextdotjs,
   siNodedotjs,
   siOpencv,
@@ -75,6 +79,10 @@ const marks: Mark[] = [
   brand(siShadcnui, /Shadcn/i),
   brand(siMeta, /Meta Ads/i),
   brand(siTiktok, /TikTok/i),
+  brand(siMongodb, /MongoDB/i),
+  brand(siJavascript, /^JavaScript$/i),
+  brand(siCss, /^CSS$/i),
+  brand(siFastapi, /FastAPI/i),
 ];
 
 const monochrome = new Set(["nextdotjs", "github", "threedotjs", "shadcnui", "tiktok"]);

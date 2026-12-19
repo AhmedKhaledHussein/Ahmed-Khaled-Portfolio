@@ -58,6 +58,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap",
+      },
       {
         rel: "preload",
         href: "/fonts/thmanyah/thmanyah-400.woff2",
@@ -92,7 +98,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(()=>{const h=document.documentElement;h.dataset.entranceBoot="pending";setTimeout(()=>{if(h.dataset.entranceBoot==="pending")h.dataset.entranceBoot="expired"},2000)})()',
+              '(()=>{const h=document.documentElement;h.dataset.boot="pending";setTimeout(()=>{if(h.dataset.boot==="pending")h.dataset.boot="expired"},4000)})()',
           }}
         />
         <HeadContent />
