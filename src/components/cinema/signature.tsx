@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { OPENING } from "@/config/opening";
 
 // Original monoline lettering: real pen paths, with separate strokes in writing order.
 const strokes = [
@@ -19,17 +18,9 @@ const strokes = [
   "M282 147 C340 134 433 132 524 118",
 ];
 
-export function HeroSignature() {
+export function Signature() {
   return (
-    <div
-      className="hero__signature"
-      data-entrance
-      data-entrance-owner="opening"
-      data-entrance-variant="signature"
-      data-entrance-delay={OPENING.signature}
-      data-entrance-duration="2.2"
-      aria-hidden="true"
-    >
+    <div className="signature" aria-hidden="true">
       <svg viewBox="0 0 548 166" fill="none" focusable="false">
         {strokes.map((d, index) => (
           <path
@@ -37,10 +28,10 @@ export function HeroSignature() {
             d={d}
             pathLength="1"
             stroke="currentColor"
-            strokeWidth={index === 0 || index === 6 ? 1.9 : 1.6}
+            strokeWidth={index === 0 || index === 6 ? 2.4 : 2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={{ "--stroke-delay": `${index * 0.125}s` } as CSSProperties}
+            style={{ "--at": `${0.9 + index * 0.125}s` } as CSSProperties}
           />
         ))}
       </svg>

@@ -1,18 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Nav } from "@/components/nav";
-import { Hero } from "@/components/hero";
-import { About } from "@/components/sections/about";
-import { Services } from "@/components/sections/services";
-import { Stack } from "@/components/sections/stack";
-import { Timeline } from "@/components/sections/timeline";
-import { PortfolioFolders } from "@/components/sections/portfolio-folders";
-import { Awards } from "@/components/sections/awards";
-import { Work } from "@/components/sections/work";
-import { Contact } from "@/components/sections/contact";
-import { Footer } from "@/components/sections/footer";
+import { useEffect, useRef } from "react";
+import { About } from "@/components/cinema/about";
+import { Band } from "@/components/cinema/band";
+import { Certificates } from "@/components/cinema/certificates";
+import { Contact } from "@/components/cinema/contact";
+import { scrollToId, startSmoothScroll, useDevice } from "@/components/cinema/engine";
+import { Finale } from "@/components/cinema/finale";
+import { Footer } from "@/components/cinema/footer";
+import { Hero } from "@/components/cinema/hero";
+import { Journey } from "@/components/cinema/journey";
+import { MoreWork } from "@/components/cinema/more-work";
+import { Nav } from "@/components/cinema/nav";
+import { Projects } from "@/components/cinema/projects";
+import { useReveals } from "@/components/cinema/reveal";
+import { ServicesIndex } from "@/components/cinema/services-index";
 import { SEO, getIdentitySchema, seoUrl } from "@/config/seo";
 import { LanguageProvider, useLanguage } from "@/i18n/language";
-import { useEntrance } from "@/lib/entrance";
 import { useImageProtection } from "@/hooks/use-image-protection";
 
 export const Route = createFileRoute("/")({
@@ -53,23 +56,40 @@ function Index() {
 
 function Portfolio() {
   const { language } = useLanguage();
-  const entranceRef = useEntrance();
+  const { reduced } = useDevice();
+  const root = useRef<HTMLDivElement>(null);
+  useReveals(root);
   useImageProtection();
+  useEffect(() => (reduced ? undefined : startSmoothScroll()), [reduced]);
+
+  // Every in-page link shares one eased scroll.
+  const onClick = (event: React.MouseEvent) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    const id = link?.getAttribute("href")?.slice(1);
+    if (!id || id === "main") return;
+    // Wait a frame so a closing mobile menu has released the scroll lock.
+    event.preventDefault();
+    requestAnimationFrame(() => scrollToId(id));
+  };
+
   return (
-    <div className="portfolio" data-language={language} ref={entranceRef}>
+    <div className="cinema" data-language={language} ref={root} onClick={onClick}>
       <a className="skip-link" href="#main">
         {language === "ar" ? "تخطي إلى المحتوى" : "Skip to content"}
       </a>
+      <i className="grain" aria-hidden="true" />
       <Nav />
       <main id="main">
         <Hero />
-        <PortfolioFolders language={language} />
+        <Projects />
         <About />
-        <Services />
-        <Stack />
-        <Timeline />
-        <Awards />
-        <Work />
+        <Band />
+        <ServicesIndex />
+        <Journey />
+        <Finale />
+        <MoreWork />
+        <Certificates />
         <Contact />
       </main>
       <Footer />

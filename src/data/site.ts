@@ -317,26 +317,6 @@ export const certificates = [
   },
 ];
 
-export const flagship = {
-  tag: "FLAGSHIP — AI PRODUCT",
-  title: "Neural Vision Suite",
-  body: "An AI platform that turns raw camera feeds into structured, searchable insight — real-time detection, tracking and analytics behind one clean dashboard. Designed, built and deployed solo.",
-  bullets: [
-    "Real-time inference pipeline",
-    "Full stack — model to dashboard",
-    "Solo design & build",
-  ],
-  features: [
-    "REAL-TIME DETECTION",
-    "OBJECT TRACKING",
-    "AI PREDICTION MODELS",
-    "ANALYTICS DASHBOARD",
-    "ROLE-BASED ACCESS",
-    "REST API",
-  ],
-  stack: ["PYTHON", "YOLO", "FASTAPI", "POSTGRESQL", "NEXT.JS", "TAILWIND"],
-};
-
 export const moreWork = [
   {
     no: "01",

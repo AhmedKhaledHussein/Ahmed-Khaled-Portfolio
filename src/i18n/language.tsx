@@ -200,11 +200,6 @@ const dictionaries = {
     work: {
       kicker: "مشاريع إضافية",
       title: "أعمـــال أخـــرى",
-      flagshipTag: "مشروع ذكاء اصطناعي",
-      flagshipTitle: "Neural Vision Suite",
-      flagshipBody:
-        "منصة ذكاء اصطناعي تحوّل بث الكاميرات إلى رؤى منظمة قابلة للبحث، مع كشف وتتبع لحظي وتحليلات ضمن لوحة واحدة.",
-      flagshipBullets: ["مسار استدلال لحظي", "من النموذج إلى لوحة التحكم", "تصميم وبناء فردي"],
       entries: [
         {
           title: "كشف الأجسام في الوقت الفعلي",
@@ -464,15 +459,6 @@ const dictionaries = {
     work: {
       kicker: "Beyond the featured projects",
       title: "More work",
-      flagshipTag: "AI PRODUCT",
-      flagshipTitle: "Neural Vision Suite",
-      flagshipBody:
-        "An AI platform that turns camera feeds into structured, searchable insight, with real-time detection, tracking, and analytics in one dashboard.",
-      flagshipBullets: [
-        "Real-time inference pipeline",
-        "Model to dashboard",
-        "Designed and built solo",
-      ],
       entries: [
         {
           title: "Real-Time Object Detection",
