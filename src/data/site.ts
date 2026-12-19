@@ -198,22 +198,6 @@ export const projects = [
     technologies: ["HTML", "CSS", "JavaScript", "Three.js", "TMDb API", "Vercel"],
   },
   {
-    title: "FORSA — فرصة",
-    description:
-      "Bilingual opportunity platform connecting students with verified scholarships, courses, training, jobs, competitions and programs.",
-    image: "https://forrsa.vercel.app/brand/symbol.svg",
-    websiteUrl: "https://forrsa.vercel.app",
-    technologies: ["Next.js 16", "React 19", "Supabase", "PostgreSQL", "PWA", "Vercel"],
-  },
-  {
-    title: "Vewport",
-    description:
-      "Responsive website testing workspace for previewing, comparing and diagnosing multiple browser viewports in one place.",
-    image: "https://vewport.vercel.app/brand/mark.svg",
-    websiteUrl: "https://vewport.vercel.app",
-    technologies: ["JavaScript", "Vite", "Playwright", "Electron", "Node.js"],
-  },
-  {
     title: "BRGHR Restaurant Website",
     description:
       "Modern restaurant ordering platform with real-time order tracking and admin dashboard.",
