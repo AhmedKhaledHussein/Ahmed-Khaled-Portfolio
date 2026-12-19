@@ -1,4 +1,15 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { LANGUAGE_STORAGE_KEY, ensureFonts } from "@/lib/boot";
 import {
   certificates as sourceCertificates,
   experience as sourceExperience,
@@ -166,6 +177,7 @@ const dictionaries = {
       title: "المشاريع",
       intro: "منتجات رقمية بنيتها من الفكرة إلى التجربة النهائية.",
       descriptions: [
+        "تجربة سينما غامرة: استكشاف الأفلام، وتصفّح دور العرض، واختيار المواعيد، وحجز المقاعد تفاعليًا.",
         "منصة طلب مطاعم حديثة مع تتبع مباشر للطلبات ولوحة إدارة.",
         "لوحة لمتابعة التقدم الأكاديمي وخطة دراسة ذكية لطلاب الجامعة العربية المفتوحة.",
         "متجر عطور فاخر جاهز للإنتاج، بعناصر ثلاثية الأبعاد وحركة تفاعلية.",
@@ -419,6 +431,7 @@ const dictionaries = {
       title: "Projects",
       intro: "Digital products built from the first idea to the finished experience.",
       descriptions: [
+        "Immersive cinema experience with movie discovery, showtimes, and interactive seat booking.",
         "Modern restaurant ordering platform with real-time order tracking and an admin dashboard.",
         "Academic progress dashboard and study roadmap for Arab Open University students.",
         "Production-ready luxury perfume store with interactive 3D details and modern motion.",
@@ -595,44 +608,44 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("ar");
-  const [ready, setReady] = useState(false);
+  const wanted = useRef<Language>("ar");
 
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("lang");
-    let saved: string | null = requested;
-    if (requested !== "ar" && requested !== "en") {
-      try {
-        saved = window.localStorage.getItem("ahmed-portfolio-language");
-      } catch {
-        saved = null;
-      }
-    }
-    if (saved === "ar" || saved === "en") setLanguageState(saved);
-    setReady(true);
+  // The head script has already read the saved choice and set <html lang>; adopt it before paint.
+  useLayoutEffect(() => {
+    const initial: Language = document.documentElement.lang === "en" ? "en" : "ar";
+    wanted.current = initial;
+    setLanguageState(initial);
   }, []);
 
-  useEffect(() => {
-    const dir = language === "ar" ? "rtl" : "ltr";
-    document.documentElement.lang = language;
-    document.documentElement.dir = dir;
-    document.documentElement.dataset["language"] = language;
-    if (ready) {
+  const setLanguage = useCallback((next: Language) => {
+    wanted.current = next;
+    // The other language's type is fetched first, so the text never appears in a stand-in font.
+    void ensureFonts(next).then(() => {
+      if (wanted.current !== next) return;
+      const html = document.documentElement;
+      html.lang = next;
+      html.dir = next === "ar" ? "rtl" : "ltr";
+      setLanguageState(next);
       try {
-        window.localStorage.setItem("ahmed-portfolio-language", language);
+        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
       } catch {
         // Language switching remains available when storage is blocked.
       }
-    }
-  }, [language, ready]);
+    });
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset["language"] = language;
+  }, [language]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
       language,
       dir: language === "ar" ? "rtl" : "ltr",
-      setLanguage: setLanguageState,
+      setLanguage,
       t: dictionaries[language],
     }),
-    [language],
+    [language, setLanguage],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

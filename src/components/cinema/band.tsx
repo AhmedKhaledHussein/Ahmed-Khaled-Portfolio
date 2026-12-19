@@ -33,7 +33,7 @@ export function Band() {
     rows.forEach((row) => resize.observe(row));
     const stop = reduced
       ? () => {}
-      : onFrame((dt) => {
+      : onFrame(node, (dt) => {
           const scroll = window.scrollY;
           const speed = dt ? (scroll - lastScroll) / dt : 0;
           lastScroll = scroll;

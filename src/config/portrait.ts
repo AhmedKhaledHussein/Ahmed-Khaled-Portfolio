@@ -1,6 +1,7 @@
-/** Real portrait, with a transparent-background version for the circular hero.
- * Current photograph supplied at /Users/mac/Downloads/ahmed-khaled.PNG.
- * The previous portrait and cutout are preserved.
+/** Portrait with a transparent background and a soft fade at the bottom edge.
+ * Generated from public/images/ahmed-khaled-cutout-v2.png, which stays as the original.
  */
-export const profilePortraitSrc = "/images/ahmed-khaled-cutout-v2.png";
+export const profilePortraitSrc = "/images/ahmed-khaled-portrait-1200.webp";
+export const profilePortraitSet =
+  "/images/ahmed-khaled-portrait-720.webp 720w, /images/ahmed-khaled-portrait-1200.webp 1200w";
 export const profilePortraitAlt = "Ahmed Khaled Hussein";

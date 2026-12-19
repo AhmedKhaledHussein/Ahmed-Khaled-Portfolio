@@ -1,0 +1,22 @@
+/* Loaded only when the dark theme is chosen (see src/lib/boot.ts). */
+html[data-theme="dark"] {
+  --bg: #0b0b0c;
+  --bg-2: #0e0e10;
+  --bg-3: #111113;
+  --tile: #161618;
+  --tile-2: #121214;
+  --ink: #f2f1ee;
+  --ink-rgb: 242 241 238;
+  --ink-2: rgb(242 241 238 / 70%);
+  --ink-3: rgb(242 241 238 / 54%);
+  --ink-4: rgb(242 241 238 / 34%);
+  --hair: rgb(242 241 238 / 10%);
+  --hair-2: rgb(242 241 238 / 17%);
+  --plate: rgb(17 17 19 / 97%);
+  --ivory-rgb: 255 230 194;
+  --signal-ink: #ff7a3d;
+  --amber-ink: var(--amber);
+  --teal-ink: var(--teal);
+  --ivory-ink: var(--ivory);
+  color-scheme: dark;
+}

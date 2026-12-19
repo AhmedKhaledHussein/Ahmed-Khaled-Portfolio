@@ -136,7 +136,7 @@ export function Journey() {
     const side = node.querySelector<HTMLElement>(".panel--side");
     const lights = [...node.querySelectorAll<HTMLElement>(".journey__air i")];
     let shown = -1;
-    const stop = onFrame((dt) => {
+    const stop = onFrame(node, (dt) => {
       const box = node.getBoundingClientRect();
       const goal = clamp((window.innerHeight - box.top) / (window.innerHeight + box.height));
       if (Math.abs(goal - shown) < 0.0001) return;

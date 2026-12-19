@@ -1,8 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   HeadContent,
   Scripts,
   useRouter,
@@ -11,7 +10,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "@/hooks/use-theme";
-import { initThemeScript } from "@/lib/theme";
+import { Intro } from "@/components/cinema/intro";
+import { bootScript, fallbackStyles } from "@/lib/boot";
 
 function NotFoundComponent() {
   return (
@@ -50,7 +50,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -58,27 +58,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap",
-      },
-      {
-        rel: "preload",
-        href: "/fonts/thmanyah/thmanyah-400.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        href: "/fonts/thmanyah/thmanyah-700.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
       { rel: "icon", type: "image/svg+xml", sizes: "any", href: "/brand-ak.svg" },
+      { rel: "apple-touch-icon", type: "image/png", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -91,13 +72,12 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="ar" dir="rtl" data-theme="dark" className="dark" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: initThemeScript() }} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              '(()=>{const h=document.documentElement;h.dataset.boot="pending";setTimeout(()=>{if(h.dataset.boot==="pending")h.dataset.boot="expired"},4000)})()',
-          }}
-        />
+        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: bootScript() }} />
+        <noscript>
+          {fallbackStyles.map((href) => (
+            <link rel="stylesheet" href={href} key={href} />
+          ))}
+        </noscript>
         <HeadContent />
       </head>
       <body>
@@ -109,12 +89,10 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   return (
     <ThemeProvider>
-      <QueryClientProvider client={queryClient}>
-        <Outlet />
-      </QueryClientProvider>
+      <Intro />
+      <Outlet />
     </ThemeProvider>
   );
 }

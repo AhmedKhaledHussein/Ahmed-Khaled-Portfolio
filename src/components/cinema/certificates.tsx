@@ -1,25 +1,35 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { getLocalizedContent, useLanguage } from "@/i18n/language";
 import { clamp, lockScroll, useDevice } from "./engine";
 import { Split } from "./reveal";
 
-const previewOf = (image: string) =>
-  image.replace("/certificates/", "/certificates/preview/").replace(/\.\w+$/, ".jpg");
+const sized = (image: string, size: "preview" | "full") =>
+  image.replace("/certificates/", `/certificates/${size}/`).replace(/\.\w+$/, ".webp");
 
 export function Certificates() {
   const { language, t } = useLanguage();
   const { certificates } = getLocalizedContent(language);
-  const { fine } = useDevice();
-  const reduce = useReducedMotion();
+  const { fine, reduced: reduce } = useDevice();
   const [active, setActive] = useState<number | null>(null);
   const [hovered, setHovered] = useState(0);
   const list = useRef<HTMLUListElement>(null);
   const float = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const isOpen = active !== null;
-  const close = useCallback(() => setActive(null), []);
+  const [closing, setClosing] = useState(false);
+  const close = useCallback(() => setClosing(true), []);
+  useEffect(() => {
+    if (!closing) return;
+    const timer = setTimeout(
+      () => {
+        setActive(null);
+        setClosing(false);
+      },
+      reduce ? 0 : 250,
+    );
+    return () => clearTimeout(timer);
+  }, [closing, reduce]);
   const move = useCallback(
     (step: number) =>
       setActive((current) =>
@@ -126,7 +136,7 @@ export function Certificates() {
               <span className="certificate__arrow" aria-hidden="true">
                 <ArrowUpRight />
               </span>
-              <img src={previewOf(item.image)} alt="" loading="lazy" draggable={false} />
+              <img src={sized(item.image, "preview")} alt="" loading="lazy" draggable={false} />
             </button>
           </li>
         ))}
@@ -136,7 +146,7 @@ export function Certificates() {
           {certificates.map((item, index) => (
             <img
               key={item.id}
-              src={previewOf(item.image)}
+              src={sized(item.image, "preview")}
               alt=""
               loading="lazy"
               data-on={hovered === index || undefined}
@@ -144,67 +154,56 @@ export function Certificates() {
           ))}
         </div>
       </div>
-      <AnimatePresence>
-        {certificate ? (
-          <motion.div
-            className="viewer"
-            role="dialog"
-            aria-modal="true"
-            aria-label={certificate.title}
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduce ? {} : { opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.25 }}
+      {certificate ? (
+        <div
+          className="viewer"
+          data-closing={closing || undefined}
+          role="dialog"
+          aria-modal="true"
+          aria-label={certificate.title}
+          onClick={close}
+          dir="ltr"
+        >
+          <button
+            className="viewer__close"
+            type="button"
+            ref={closeButton}
+            aria-label={t.awards.close}
             onClick={close}
-            dir="ltr"
           >
-            <button
-              className="viewer__close"
-              type="button"
-              ref={closeButton}
-              aria-label={t.awards.close}
-              onClick={close}
-            >
-              <X aria-hidden="true" />
-            </button>
-            <button
-              className="viewer__side"
-              type="button"
-              aria-label={language === "ar" ? t.awards.next : t.awards.previous}
-              onClick={(event) => {
-                event.stopPropagation();
-                move(language === "ar" ? 1 : -1);
-              }}
-            >
-              <ArrowLeft aria-hidden="true" />
-            </button>
-            <motion.figure
-              key={certificate.id}
-              initial={reduce ? false : { opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <img src={certificate.image} alt={certificate.title} draggable={false} />
-              <figcaption dir="auto">
-                <strong>{certificate.title}</strong>
-                <span>{certificate.org}</span>
-              </figcaption>
-            </motion.figure>
-            <button
-              className="viewer__side"
-              type="button"
-              aria-label={language === "ar" ? t.awards.previous : t.awards.next}
-              onClick={(event) => {
-                event.stopPropagation();
-                move(language === "ar" ? -1 : 1);
-              }}
-            >
-              <ArrowRight aria-hidden="true" />
-            </button>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+            <X aria-hidden="true" />
+          </button>
+          <button
+            className="viewer__side"
+            type="button"
+            aria-label={language === "ar" ? t.awards.next : t.awards.previous}
+            onClick={(event) => {
+              event.stopPropagation();
+              move(language === "ar" ? 1 : -1);
+            }}
+          >
+            <ArrowLeft aria-hidden="true" />
+          </button>
+          <figure key={certificate.id} onClick={(event) => event.stopPropagation()}>
+            <img src={sized(certificate.image, "full")} alt={certificate.title} draggable={false} />
+            <figcaption dir="auto">
+              <strong>{certificate.title}</strong>
+              <span>{certificate.org}</span>
+            </figcaption>
+          </figure>
+          <button
+            className="viewer__side"
+            type="button"
+            aria-label={language === "ar" ? t.awards.previous : t.awards.next}
+            onClick={(event) => {
+              event.stopPropagation();
+              move(language === "ar" ? -1 : 1);
+            }}
+          >
+            <ArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

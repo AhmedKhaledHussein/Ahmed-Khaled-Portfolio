@@ -5,7 +5,7 @@ import { getCinemaCopy } from "@/i18n/cinema-copy";
 import { clamp, onFrame, useDevice } from "./engine";
 import { Split } from "./reveal";
 
-const tones = ["signal", "teal", "amber"] as const;
+const tones = ["ivory", "signal", "teal", "amber"] as const;
 
 /** Case-study cards that pin and stack: each new project slides over the one before it. */
 export function Projects() {
@@ -21,49 +21,55 @@ export function Projects() {
     kind: copy.kinds[index],
     stack: project.technologies,
     url: project.websiteUrl,
-    image: project.image.replace(/\.png$/, "-1600.jpg"),
+    image: project.image.replace(/\.\w+$/, ""),
   }));
 
   useEffect(() => {
     const host = deck.current;
     if (!host || reduced) return;
     const slots = [...host.children] as HTMLElement[];
-    const faces = slots.map((slot) => slot.querySelector<HTMLElement>(".project"));
+    const parts = slots.map((slot) => ({
+      face: slot.querySelector<HTMLElement>(".project"),
+      shade: slot.querySelector<HTMLElement>(".project__shade"),
+      shot: slot.querySelector<HTMLElement>(".project__shot"),
+    }));
+    const flow = language === "ar" ? -1 : 1;
     let last = "";
-    const stop = onFrame(() => {
+    const stop = onFrame(host, () => {
       const view = window.innerHeight;
-      const box = host.getBoundingClientRect();
-      if (box.bottom < -50 || box.top > view + 50) return;
       const tops = slots.map((slot) => slot.getBoundingClientRect().top);
       const key = tops.map((top) => top.toFixed(1)).join();
       if (key === last) return;
       last = key;
-      faces.forEach((face, index) => {
-        if (!face) return;
-        const height = slots[index]?.offsetHeight ?? 1;
+      const height = slots[0]?.offsetHeight ?? 1;
+      parts.forEach(({ face, shade, shot }, index) => {
         const own = tops[index] ?? 0;
         const next = tops[index + 1];
         // 0 while the card is clear, 1 once the next one fully covers it.
         const covered = wide && next !== undefined ? clamp(1 - (next - own) / (height + 24)) : 0;
-        face.style.setProperty("--covered", covered.toFixed(4));
-        face.style.setProperty("--travel", clamp((view - own) / (view + height)).toFixed(4));
+        const travel = 0.5 - clamp((view - own) / (view + height));
+        if (face) face.style.transform = `scale(${(1 - covered * 0.07).toFixed(4)})`;
+        if (shade) shade.style.opacity = (covered * 0.5).toFixed(3);
+        if (shot)
+          shot.style.transform = `translate3d(${(flow * travel * 9).toFixed(2)}%,${(travel * 7).toFixed(2)}%,0)`;
       });
     });
     return () => {
       stop();
-      faces.forEach((face) => {
-        face?.style.removeProperty("--covered");
-        face?.style.removeProperty("--travel");
-      });
+      for (const { face, shade, shot } of parts) {
+        if (face) face.style.transform = "";
+        if (shade) shade.style.opacity = "";
+        if (shot) shot.style.transform = "";
+      }
     };
   }, [reduced, wide, language]);
 
-  // A light follows the pointer across the card.
+  // A light follows the pointer across the card. It is one layer that moves, never a repaint.
   const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (!fine) return;
+    const light = event.currentTarget.querySelector<HTMLElement>(".project__light");
+    if (!fine || !light) return;
     const box = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--mx", `${event.clientX - box.left}px`);
-    event.currentTarget.style.setProperty("--my", `${event.clientY - box.top}px`);
+    light.style.transform = `translate3d(${(event.clientX - box.left).toFixed(0)}px,${(event.clientY - box.top).toFixed(0)}px,0)`;
   };
 
   return (
@@ -86,6 +92,7 @@ export function Projects() {
         {cards.map((card, index) => (
           <li key={index} style={{ "--i": index } as CSSProperties}>
             <article className="project" data-tone={tones[index]} onPointerMove={onPointerMove}>
+              <i className="project__light" aria-hidden="true" />
               <div className="project__text">
                 <p className="project__meta">
                   <span>
@@ -117,15 +124,19 @@ export function Projects() {
               <div className="project__visual">
                 <div className="project__shot">
                   <img
-                    src={card.image}
+                    src={`${card.image}-1500.webp`}
+                    srcSet={`${card.image}-800.webp 800w, ${card.image}-1500.webp 1500w`}
+                    sizes="(max-width: 860px) 100vw, 64vw"
                     alt={card.title}
-                    width={1600}
-                    height={1000}
+                    width={1500}
+                    height={938}
+                    decoding="async"
                     loading="lazy"
                     draggable={false}
                   />
                 </div>
               </div>
+              <i className="project__shade" aria-hidden="true" />
             </article>
           </li>
         ))}

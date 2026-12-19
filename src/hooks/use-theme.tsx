@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { DEFAULT_THEME, THEME_STORAGE_KEY, type ThemeName } from "@/config/theme";
+import { ensureTheme } from "@/lib/boot";
 import { applyTheme, isTheme, readTheme } from "@/lib/theme";
 
 type ThemeContextValue = {
@@ -35,8 +36,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setTheme = useCallback((next: ThemeName) => {
     current.current = next;
-    applyTheme(next);
-    setThemeState(next);
+    // The other theme's stylesheet is fetched the first time it is chosen.
+    void ensureTheme(next).then(() => {
+      if (current.current !== next) return;
+      applyTheme(next);
+      setThemeState(next);
+    });
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
@@ -53,8 +58,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (event.key !== THEME_STORAGE_KEY && event.key !== null) return;
       const next = isTheme(event.newValue) ? event.newValue : DEFAULT_THEME;
       current.current = next;
-      applyTheme(next);
-      setThemeState(next);
+      void ensureTheme(next).then(() => {
+        if (current.current !== next) return;
+        applyTheme(next);
+        setThemeState(next);
+      });
     };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);

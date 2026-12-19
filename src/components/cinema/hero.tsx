@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
-import { profilePortraitAlt, profilePortraitSrc } from "@/config/portrait";
+import { profilePortraitAlt, profilePortraitSet, profilePortraitSrc } from "@/config/portrait";
 import { profile } from "@/data/site";
 import { useLanguage } from "@/i18n/language";
 import { clamp, damp, onFrame, useDevice } from "./engine";
@@ -12,7 +12,7 @@ const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
 /** A personal poster: the name stands on either side of the portrait and parts as you scroll. */
 export function Hero() {
   const { language, t } = useLanguage();
-  const { reduced, wide, fine } = useDevice();
+  const { reduced, fine } = useDevice();
   const section = useRef<HTMLElement>(null);
   const [first = "", ...rest] = t.hero.name.split(" ");
 
@@ -28,24 +28,40 @@ export function Hero() {
       goalY = event.clientY / window.innerHeight - 0.5;
     };
     if (fine) window.addEventListener("pointermove", point, { passive: true });
+    const person = node.querySelector<HTMLElement>(".hero__person");
+    const words = [...node.querySelectorAll<HTMLElement>(".hero__word")];
+    const lights = [...node.querySelectorAll<HTMLElement>(".hero__light i")];
+    const flow = language === "ar" ? -1 : 1;
     let painted = "";
-    const stop = onFrame((dt) => {
+    const stop = onFrame(node, (dt) => {
       const scroll = clamp(window.scrollY / node.offsetHeight);
       x += (goalX - x) * damp(5, dt);
       y += (goalY - y) * damp(5, dt);
-      const key = `${scroll.toFixed(4)}|${x.toFixed(4)}|${y.toFixed(4)}`;
+      const key = `${scroll.toFixed(4)}|${x.toFixed(3)}|${y.toFixed(3)}`;
       if (key === painted) return;
       painted = key;
-      node.style.setProperty("--px", x.toFixed(4));
-      node.style.setProperty("--py", y.toFixed(4));
-      node.style.setProperty("--scroll", scroll.toFixed(4));
+      const view = window.innerHeight;
+      if (person)
+        person.style.transform = `translate3d(${(x * 22).toFixed(1)}px,${(y * 8 + scroll * view * 0.12).toFixed(1)}px,0) scale(${(1 + scroll * 0.06).toFixed(4)})`;
+      for (const light of lights)
+        light.style.transform = `translate3d(${(x * 70).toFixed(1)}px,${(y * 50).toFixed(1)}px,0)`;
+      words.forEach((word, index) => {
+        const side = index ? 1 : -1;
+        const spread = flow * side * scroll * window.innerWidth * 0.16;
+        word.style.transform = `translate3d(${(spread - x * 26).toFixed(1)}px,${(scroll * view * 0.18).toFixed(1)}px,0)`;
+        word.style.opacity = clamp(1 - scroll * 1.1).toFixed(3);
+      });
     });
     return () => {
       stop();
       window.removeEventListener("pointermove", point);
-      for (const name of ["--px", "--py", "--scroll"]) node.style.removeProperty(name);
+      for (const layer of [person, ...lights, ...words]) {
+        if (!layer) continue;
+        layer.style.transform = "";
+        layer.style.opacity = "";
+      }
     };
-  }, [reduced, fine, wide]);
+  }, [reduced, fine, language]);
 
   return (
     <section id="top" className="hero" aria-labelledby="hero-title" ref={section}>
@@ -74,9 +90,11 @@ export function Hero() {
           </span>
           <img
             src={profilePortraitSrc}
+            srcSet={profilePortraitSet}
+            sizes="(max-width: 860px) min(100vw, 62svh), min(80svh, 48vw)"
             alt={language === "ar" ? "أحمد خالد حسين" : profilePortraitAlt}
-            width={1254}
-            height={1254}
+            width={1200}
+            height={1200}
             fetchPriority="high"
             decoding="async"
             draggable={false}

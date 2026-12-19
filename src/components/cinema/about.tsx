@@ -55,7 +55,7 @@ export function About() {
     if (!node || reduced) return;
     const words = [...node.querySelectorAll<HTMLElement>("span[data-word]")];
     let shown = -1;
-    const stop = onFrame((dt) => {
+    const stop = onFrame(node, (dt) => {
       const view = window.innerHeight;
       const box = node.getBoundingClientRect();
       const goal = clamp((view * 0.86 - box.top) / (view * 0.36 + box.height));
@@ -72,10 +72,10 @@ export function About() {
   }, [reduced, language]);
 
   const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (!fine) return;
+    const light = event.currentTarget.querySelector<HTMLElement>(".side__light");
+    if (!fine || !light) return;
     const box = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--mx", `${event.clientX - box.left}px`);
-    event.currentTarget.style.setProperty("--my", `${event.clientY - box.top}px`);
+    light.style.transform = `translate3d(${(event.clientX - box.left - box.width / 2).toFixed(0)}px,${(event.clientY - box.top).toFixed(0)}px,0)`;
   };
 
   return (
@@ -121,6 +121,7 @@ export function About() {
               style={{ "--d": `${index * 80}ms` } as React.CSSProperties}
             >
               <div className="side" onPointerMove={onPointerMove}>
+                <i className="side__light" aria-hidden="true" />
                 <Icon aria-hidden="true" />
                 <h3>{t.stack[id]}</h3>
                 <div className="side__logos">

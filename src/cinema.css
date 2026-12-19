@@ -33,14 +33,13 @@ html.lenis body {
   position: relative;
 }
 .grain {
+  /* Plain alpha, no blend mode: blending a fixed layer forces the whole page to redraw. */
   position: fixed;
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")
-    0 0 / 200px;
+  opacity: 0.018;
+  background: url("/images/grain.png") 0 0 / 160px;
 }
 
 /* ---------- shared type ---------- */
@@ -150,26 +149,113 @@ html:lang(ar)
   font-family: var(--font-sans);
 }
 
-/* ---------- AK mark: original artwork as a mask, two tones split along its own diagonal ---------- */
-.ak {
-  position: relative;
+/* ---------- AK mark ---------- */
+.cinema .ak {
   display: inline-block;
   flex: none;
-  width: 46px;
-  aspect-ratio: 2;
+  width: 41px;
+  height: auto;
 }
-.ak i {
+
+/* ---------- opening sequence ---------- */
+.intro {
+  display: none;
+}
+html[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+}
+html[data-intro="play"] {
+  overflow: hidden;
+}
+/* Two halves cut along the slope of the A, sliding apart to reveal the page. */
+.intro__half {
   position: absolute;
   inset: 0;
-  background: currentColor;
-  mask: url("/images/logos/logo-ak.png") center / 118% auto no-repeat;
+  background: var(--bg);
+  will-change: transform;
 }
-.ak__a {
-  clip-path: polygon(0 0, 59% 0, 62.5% 48.5%, 76% 100%, 0 100%);
+.intro__half:nth-child(1) {
+  clip-path: polygon(0 0, calc(50% - 25vh) 0, calc(50% + 25vh + 1px) 100%, 0 100%);
 }
-.ak .ak__k {
-  background: var(--signal);
-  clip-path: polygon(59% 0, 100% 0, 100% 100%, 76% 100%, 62.5% 48.5%);
+.intro__half:nth-child(2) {
+  clip-path: polygon(calc(50% - 25vh - 1px) 0, 100% 0, 100% 100%, calc(50% + 25vh) 100%);
+}
+html[data-intro="open"] .intro__half {
+  transition: transform 0.95s cubic-bezier(0.7, 0, 0.2, 1);
+}
+html[data-intro="open"] .intro__half:nth-child(1) {
+  transform: translate3d(calc(-50% - 26vh), 0, 0);
+}
+html[data-intro="open"] .intro__half:nth-child(2) {
+  transform: translate3d(calc(50% + 26vh), 0, 0);
+}
+.intro__mark {
+  --w: min(380px, 62vw);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: auto;
+  margin: calc(var(--w) * -0.221) 0 0 calc(var(--w) * -0.5);
+  overflow: visible;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.intro__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation:
+    pen 1.25s var(--inout) backwards,
+    intro-fade 0.4s 1.5s forwards;
+}
+.intro__line:nth-last-child(-n + 2) {
+  stroke: var(--signal);
+}
+.intro__line:nth-last-child(2) {
+  animation-delay: 0.25s, 1.5s;
+}
+.intro__line:last-child {
+  animation-delay: 0.4s, 1.5s;
+}
+.intro__fill {
+  animation: intro-fill 0.55s var(--inout) 1.3s backwards;
+}
+.intro__fill:nth-child(2) {
+  animation-delay: 1.4s;
+}
+.intro__fill:nth-child(3) {
+  animation-delay: 1.48s;
+}
+@keyframes intro-fill {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+/* The page holds its own entrance until the curtain opens, and the flying mark lands as the logo. */
+html[data-intro="play"]
+  .cinema
+  :is(.hero__word > *, .hero__person, .hero__in, .nav, .signature path) {
+  animation-play-state: paused;
+}
+html[data-intro="open"] .nav {
+  animation: none;
+}
+html[data-intro] .nav__brand .ak {
+  visibility: hidden;
 }
 
 /* ---------- entrances ---------- */
@@ -362,7 +448,6 @@ html:lang(ar) .cta {
   z-index: -1;
   border-radius: 99px;
   background: var(--plate);
-  backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: inset 0 0 0 1px var(--hair);
   opacity: 0;
   clip-path: inset(0 round 99px);
@@ -597,9 +682,6 @@ html[data-theme="light"] .readout .stack-item__logo:not([data-monochrome]) {
 
 /* ================= hero: a personal poster ================= */
 .hero {
-  --px: 0;
-  --py: 0;
-  --scroll: 0;
   --figure: min(80svh, 48vw);
   height: 100svh;
   min-height: 600px;
@@ -614,7 +696,7 @@ html[data-theme="light"] .readout .stack-item__logo:not([data-monochrome]) {
 .hero__light i {
   position: absolute;
   border-radius: 50%;
-  translate: calc(var(--px) * 70px) calc(var(--py) * 50px);
+  will-change: transform;
 }
 .hero__light i:nth-child(1) {
   width: 70vw;
@@ -671,12 +753,7 @@ html:lang(ar) .hero__name {
   display: block;
   white-space: nowrap;
   --side: -1;
-  transform: translate3d(
-    calc(var(--flow) * var(--side) * var(--scroll) * 16vw + var(--px) * -26px),
-    calc(var(--scroll) * 18svh),
-    0
-  );
-  opacity: calc(1 - var(--scroll) * 1.1);
+  will-change: transform, opacity;
 }
 .hero__word:first-child {
   text-align: end;
@@ -702,16 +779,14 @@ html:lang(ar) .cinema .hero__name em {
 }
 .hero__person {
   position: relative;
-  transform: translate3d(calc(var(--px) * 22px), calc(var(--py) * 8px + var(--scroll) * 12svh), 0)
-    scale(calc(1 + var(--scroll) * 0.06));
   transform-origin: 50% 100%;
+  will-change: transform;
 }
 .hero__person img {
   position: relative;
   display: block;
   width: 100%;
   height: auto;
-  mask: linear-gradient(#000 74%, transparent 100%);
 }
 .hero__ring {
   position: absolute;
@@ -772,7 +847,6 @@ html:lang(ar) .cinema .hero__name em {
   width: 60%;
   translate: -50% 0;
   color: var(--signal);
-  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 60%));
 }
 .signature svg {
   width: 100%;
@@ -874,10 +948,6 @@ html:lang(ar) .cinema .hero__name em {
   margin-bottom: 0;
 }
 .project {
-  --covered: 0;
-  --travel: 0.5;
-  --mx: 70%;
-  --my: 40%;
   position: relative;
   height: 100%;
   overflow: hidden;
@@ -894,24 +964,31 @@ html:lang(ar) .cinema .hero__name em {
   box-shadow:
     inset 0 0 0 1px var(--hair),
     0 -18px 50px -30px rgb(0 0 0 / 70%);
-  transform: scale(calc(1 - var(--covered) * 0.07));
   transform-origin: 50% 0;
-  filter: brightness(calc(1 - var(--covered) * 0.45));
+  will-change: transform;
 }
-.project::before {
-  content: "";
+.project__shade {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    520px circle at var(--mx) var(--my),
-    rgb(var(--tone-rgb) / 16%),
-    transparent 70%
-  );
+  z-index: 3;
+  background: #000;
   opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+.project__light {
+  left: -520px;
+  top: -520px;
+  opacity: 0;
+  position: absolute;
+  width: 1040px;
+  height: 1040px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--tone-rgb) / 16%), transparent 70%);
   transition: opacity 0.5s var(--inout);
   pointer-events: none;
 }
-.project:hover::before {
+.project:hover .project__light {
   opacity: 1;
 }
 .project__text {
@@ -1032,11 +1109,7 @@ html:lang(ar) .cinema .hero__name em {
   box-shadow:
     0 0 0 1px var(--hair-2),
     0 40px 80px -30px rgb(0 0 0 / 70%);
-  transform: translate3d(
-    calc(var(--flow) * (0.5 - var(--travel)) * 9%),
-    calc((0.5 - var(--travel)) * 7%),
-    0
-  );
+  will-change: transform;
   transition: scale 0.9s var(--out);
   transform-origin: center;
 }
@@ -1117,8 +1190,6 @@ html:lang(ar) .about__bio p {
   list-style: none;
 }
 .side {
-  --mx: 50%;
-  --my: 0%;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -1133,17 +1204,17 @@ html:lang(ar) .about__bio p {
     transform 0.6s var(--out),
     box-shadow 0.4s;
 }
-.side::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    280px circle at var(--mx) var(--my),
-    rgb(var(--tone-rgb) / 20%),
-    transparent 70%
-  );
+.side .side__light {
+  left: calc(50% - 280px);
+  top: -280px;
   opacity: 0.45;
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--tone-rgb) / 20%), transparent 70%);
   transition: opacity 0.5s var(--inout);
+  pointer-events: none;
 }
 .side > * {
   position: relative;
@@ -1191,7 +1262,7 @@ html:lang(ar) .side h3 {
     transform: translateY(-4px);
     box-shadow: inset 0 0 0 1px rgb(var(--tone-rgb) / 40%);
   }
-  .side:hover::before {
+  .side:hover .side__light {
     opacity: 1;
   }
   .side .stack-item__logo:hover {
@@ -1773,6 +1844,7 @@ html:lang(ar) .also span {
 .journey__air i {
   position: absolute;
   border-radius: 50%;
+  will-change: transform;
 }
 .journey__air i:first-child {
   width: 70vw;
@@ -1834,12 +1906,12 @@ html:lang(ar) .notes dt {
 .panel {
   position: absolute;
   margin: 0;
+  will-change: transform;
 }
 .panel__glass {
   overflow: hidden;
   border-radius: 24px;
-  background: color-mix(in srgb, var(--tile) 80%, transparent);
-  backdrop-filter: blur(26px) saturate(1.5);
+  background: color-mix(in srgb, var(--tile) 94%, transparent);
   box-shadow:
     inset 0 0 0 1px var(--hair-2),
     0 50px 80px -40px rgb(0 0 0 / 60%);
@@ -2423,8 +2495,8 @@ html:lang(ar) .certificate__title {
   align-items: center;
   gap: clamp(8px, 2vw, 28px);
   padding: 24px;
-  background: rgb(8 8 9 / 90%);
-  backdrop-filter: blur(14px);
+  background: rgb(8 8 9 / 95%);
+  animation: viewer-in 0.25s;
   color: #f2f1ee;
 }
 .viewer button {
@@ -2452,6 +2524,22 @@ html:lang(ar) .certificate__title {
 }
 .viewer figure {
   margin: 0;
+  animation: figure-in 0.5s var(--out);
+}
+.viewer[data-closing] {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes figure-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
 }
 .viewer figure img {
   display: block;
@@ -2691,6 +2779,13 @@ html:lang(ar) .footer__mark div {
   font-size: 18vw;
   letter-spacing: 0;
   line-height: 1.5;
+}
+
+/* Looping motion rests while its section is off screen. */
+.cinema [data-away] *,
+.cinema [data-away] *::before,
+.cinema [data-away] *::after {
+  animation-play-state: paused;
 }
 
 /* ================= small screens ================= */

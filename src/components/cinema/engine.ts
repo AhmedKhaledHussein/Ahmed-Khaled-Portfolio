@@ -3,15 +3,6 @@ import { useSyncExternalStore } from "react";
 
 export const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 export const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
-/** Smoothstep between two edges. */
-export const smooth = (from: number, to: number, value: number) => {
-  const t = clamp((value - from) / (to - from));
-  return t * t * (3 - 2 * t);
-};
-export const inOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
-/** Rises at `from`, holds, then falls at `to`. */
-export const pulseBetween = (from: number, to: number, value: number, edge = 0.02) =>
-  smooth(from - edge, from, value) * (1 - smooth(to, to + edge, value));
 /** Frame-rate independent easing factor. */
 export const damp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
 
@@ -27,30 +18,68 @@ type SmoothScroller = {
   ) => void;
 };
 
-const callbacks = new Set<FrameCallback>();
+type Job = { run: FrameCallback; near: boolean };
+
+/** The loop sleeps this long after the last scroll, pointer or key event. */
+const AWAKE_MS = 1400;
+const jobs = new Map<Element, Set<Job>>();
 let scroller: SmoothScroller | null = null;
+let observer: IntersectionObserver | null = null;
 let frame = 0;
 let previous = 0;
+let clock = 0;
+let awakeUntil = 0;
+let listening = false;
 
 function loop(now: number) {
   const dt = Math.min(0.05, (now - previous) / 1000 || 0);
   previous = now;
-  scroller?.raf(now);
-  callbacks.forEach((callback) => callback(dt));
-  frame = callbacks.size || scroller ? requestAnimationFrame(loop) : 0;
+  // Lenis gets our own clock, so a pause between gestures is never read as one huge step.
+  clock += dt * 1000;
+  scroller?.raf(clock);
+  for (const set of jobs.values()) for (const job of set) if (job.near) job.run(dt);
+  frame = now < awakeUntil ? requestAnimationFrame(loop) : 0;
 }
 
-function wake() {
+/** Runs the loop for a moment. Nothing is computed while the page is at rest. */
+export function wake() {
+  awakeUntil = performance.now() + AWAKE_MS;
   if (frame) return;
   previous = performance.now();
   frame = requestAnimationFrame(loop);
 }
 
-export function onFrame(callback: FrameCallback) {
-  callbacks.add(callback);
+function listen() {
+  if (listening) return;
+  listening = true;
+  for (const type of ["scroll", "wheel", "pointermove", "touchmove", "resize", "keydown"])
+    window.addEventListener(type, wake, { passive: true });
+}
+
+/** Calls back once per frame, but only while `element` is on or near the screen. */
+export function onFrame(element: Element, run: FrameCallback) {
+  listen();
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute("data-away", !entry.isIntersecting);
+        for (const job of jobs.get(entry.target) ?? []) job.near = entry.isIntersecting;
+      }
+      wake();
+    },
+    { rootMargin: "25% 0px" },
+  );
+  const job: Job = { run, near: true };
+  const set = jobs.get(element) ?? new Set<Job>();
+  set.add(job);
+  jobs.set(element, set);
+  observer.observe(element);
   wake();
   return () => {
-    callbacks.delete(callback);
+    set.delete(job);
+    if (set.size) return;
+    jobs.delete(element);
+    observer?.unobserve(element);
   };
 }
 
@@ -58,7 +87,8 @@ export function startSmoothScroll() {
   let cancelled = false;
   void import("lenis").then(({ default: Lenis }) => {
     if (cancelled) return;
-    scroller = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false });
+    listen();
+    scroller = new Lenis({ lerp: 0.16, smoothWheel: true, syncTouch: false });
     wake();
   });
   return () => {
@@ -83,6 +113,7 @@ export function scrollToId(id: string) {
   const target = id === "top" ? 0 : document.getElementById(id);
   if (target === null) return false;
   if (scroller) {
+    wake();
     scroller.scrollTo(target, { duration: 1.4, easing: (t) => 1 - (1 - t) ** 4 });
   } else {
     const top = target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY;

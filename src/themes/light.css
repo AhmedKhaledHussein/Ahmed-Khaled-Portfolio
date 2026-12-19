@@ -1,0 +1,22 @@
+/* Loaded only when the light theme is chosen (see src/lib/boot.ts). */
+html[data-theme="light"] {
+  --bg: #f2f1ee;
+  --bg-2: #edebe6;
+  --bg-3: #e9e7e1;
+  --tile: #fbfaf8;
+  --tile-2: #f5f3ef;
+  --ink: #0b0b0c;
+  --ink-rgb: 11 11 12;
+  --ink-2: rgb(11 11 12 / 74%);
+  --ink-3: rgb(11 11 12 / 64%);
+  --ink-4: rgb(11 11 12 / 44%);
+  --hair: rgb(11 11 12 / 12%);
+  --hair-2: rgb(11 11 12 / 20%);
+  --plate: rgb(251 250 248 / 97%);
+  --ivory-rgb: 226 178 112;
+  --signal-ink: #b93a06;
+  --amber-ink: #8f5600;
+  --teal-ink: #0a7468;
+  --ivory-ink: #86581c;
+  color-scheme: light;
+}

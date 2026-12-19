@@ -27,7 +27,7 @@ export function Footer() {
     const word = mark.current;
     if (!node || !word || reduced) return;
     let shown = -1;
-    const stop = onFrame((dt) => {
+    const stop = onFrame(node, (dt) => {
       const box = node.getBoundingClientRect();
       const goal = clamp((window.innerHeight - box.top) / box.height);
       if (Math.abs(goal - shown) < 0.0002) return;

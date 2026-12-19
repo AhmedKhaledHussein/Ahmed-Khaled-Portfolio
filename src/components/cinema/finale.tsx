@@ -18,7 +18,7 @@ export function Finale() {
     if (!node || reduced) return;
     const letters = [...node.querySelectorAll<HTMLElement>(".open__letter > span")];
     let shown = -1;
-    const stop = onFrame((dt) => {
+    const stop = onFrame(node, (dt) => {
       const view = window.innerHeight;
       const goal = clamp((view * 0.92 - node.getBoundingClientRect().top) / (view * 0.52));
       if (Math.abs(goal - shown) < 0.0002) return;

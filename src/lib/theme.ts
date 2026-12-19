@@ -22,7 +22,7 @@ export function applyTheme(theme: ThemeName) {
   root.style.colorScheme = theme;
 }
 
-/** Runs in the head, before styles paint and independently of React hydration. */
+/** Theme only, for the stand-alone error page, which carries its own styles. */
 export function initThemeScript() {
-  return `(function(){var t="${DEFAULT_THEME}";try{var s=localStorage.getItem("${THEME_STORAGE_KEY}");if(s==="light"||s==="dark")t=s;}catch(e){}var r=document.documentElement;r.setAttribute("data-theme",t);r.classList.toggle("dark",t==="dark");r.style.colorScheme=t;})();`;
+  return `(function(){var t="${DEFAULT_THEME}";try{var s=localStorage.getItem("${THEME_STORAGE_KEY}");if(s==="light"||s==="dark")t=s;}catch(e){}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;})();`;
 }
