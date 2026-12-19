@@ -1,148 +1,142 @@
-# Ahmed Khaled Hussein — Personal Portfolio
+<div align="center">
 
-**AI Engineer | Full Stack Developer | Creative Technologist**
+<a href="https://ahmedkhaledhussein.vercel.app/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-dark.svg" />
+    <img src="docs/readme/logo-light.svg" width="190" alt="AK logo" />
+  </picture>
+</a>
 
-موقعي الشخصي الذي يجمع بين **هندسة الذكاء الاصطناعي، وتطوير البرمجيات، والتصميم الرقمي** في تجربة تفاعلية حديثة تعكس شغفي ببناء منتجات رقمية ذكية، عملية، ومتميزة بصريًا.
+<h1>Ahmed Khaled Hussein</h1>
 
-هذا الموقع ليس مجرد معرض للأعمال، بل مساحة رقمية أشارك من خلالها مشاريعي، مهاراتي التقنية، خبراتي، شهاداتي، ورحلتي المستمرة في عالم التكنولوجيا.
+<p><strong>Software Engineer · Full Stack Developer</strong><br />Computer Science student at Arab Open University — Cairo, Egypt</p>
 
-🌐 **[استكشف الموقع](https://ahmedkhaledhussein.vercel.app/)**
+<p>
+  <a href="https://ahmedkhaledhussein.vercel.app/"><img alt="Visit the live site" src="https://img.shields.io/badge/Live_site-ff5a1a?style=for-the-badge" /></a>
+  <a href="https://ahmedkhaledhussein.vercel.app/Ahmed_Khaled_Hussain_CV.pdf"><img alt="Download my CV" src="https://img.shields.io/badge/Download_CV-242428?style=for-the-badge" /></a>
+  <a href="https://www.linkedin.com/in/ahmedkhaledhussein/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-242428?style=for-the-badge" /></a>
+</p>
 
----
+<a href="https://ahmedkhaledhussein.vercel.app/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/readme/hero-light.webp" />
+    <img src="docs/readme/hero-dark.webp" width="100%" alt="The portfolio home page" />
+  </picture>
+</a>
 
-## 👨‍💻 من أنا؟
+<p>
+  <a href="#projects">Projects</a> ·
+  <a href="#highlights">Highlights</a> ·
+  <a href="#built-with">Built with</a> ·
+  <a href="#run-it-locally">Run it locally</a> ·
+  <a href="#project-structure">Structure</a> ·
+  <a href="#contact">Contact</a>
+</p>
 
-أنا **أحمد خالد حسين**، مهندس ذكاء اصطناعي ومطور Full Stack، أدرس علوم الحاسب في الجامعة العربية المفتوحة بالقاهرة، مصر.
+</div>
 
-أهتم بتحويل الأفكار إلى منتجات رقمية متكاملة، من تصميم تجربة المستخدم وبناء الواجهات إلى تطوير الأنظمة الخلفية وتطبيق تقنيات الذكاء الاصطناعي والتعلم الآلي.
+## About
 
-تشمل مجالات عملي واهتماماتي:
+This is the full source of my personal website. I build complete digital products and work across AI, web development and design. The site presents my projects, services, journey and certificates in Arabic and English.
 
-- **Artificial Intelligence:** الذكاء الاصطناعي، التعلم الآلي، والرؤية الحاسوبية.
-- **Full Stack Development:** تطوير تطبيقات الويب المتكاملة والأنظمة الخلفية.
-- **UI/UX Design:** تصميم واجهات وتجارب مستخدم تفاعلية.
-- **Creative Development:** الجمع بين البرمجة، الحركة، والتصميم البصري.
-- **Digital Marketing:** تحسين الظهور الرقمي وتطوير استراتيجيات النمو.
+## Projects
 
-## ✨ مميزات الموقع
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://foxcinema-3d.vercel.app/#/home"><img src="public/images/projects/project-fox-cinema-800.webp" width="100%" alt="FOX Cinema 3D" /></a>
+      <h3>FOX Cinema 3D</h3>
+      <p>Movie discovery, a 3D auditorium that previews the view from each seat, and a demo booking flow.</p>
+      <p><sub>JavaScript · Three.js · TMDb API · Node.js</sub></p>
+      <p><a href="https://foxcinema-3d.vercel.app/#/home"><strong>Live site</strong></a> · <a href="https://github.com/AhmedKhaledHussein/Fox-cinema-3D">Source</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://brghr.vercel.app"><img src="public/images/projects/project-brghr-800.webp" width="100%" alt="BRGHR Restaurant Website" /></a>
+      <h3>BRGHR Restaurant Website</h3>
+      <p>Restaurant ordering platform with real-time order tracking and an admin dashboard.</p>
+      <p><sub>React · TypeScript · MongoDB · Tailwind CSS</sub></p>
+      <p><a href="https://brghr.vercel.app"><strong>Live site</strong></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://aou-planner.vercel.app"><img src="public/images/projects/project-aou-planner-800.webp" width="100%" alt="AOU Computer Science Study Planner" /></a>
+      <h3>AOU Study Planner</h3>
+      <p>Academic progress dashboard and study roadmap for Arab Open University students.</p>
+      <p><sub>Next.js · React · TypeScript · Tailwind CSS</sub></p>
+      <p><a href="https://aou-planner.vercel.app"><strong>Live site</strong></a> · <a href="https://github.com/AhmedKhaledHussein/aou-planner">Source</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://scented-realms.vercel.app"><img src="public/images/projects/project-scented-realms-800.webp" width="100%" alt="Scented Realms" /></a>
+      <h3>Scented Realms</h3>
+      <p>Luxury perfume store concept with interactive 3D details and motion.</p>
+      <p><sub>React · TypeScript · TanStack Start · Three.js · Motion</sub></p>
+      <p><a href="https://scented-realms.vercel.app"><strong>Live site</strong></a></p>
+    </td>
+  </tr>
+</table>
 
-صُمم الموقع لتقديم تجربة شخصية متكاملة تتجاوز الشكل التقليدي لمواقع Portfolio.
+## Highlights
 
-- **تصميم تفاعلي:** واجهات حديثة، انتقالات سلسة، وتفاصيل بصرية مدروسة.
-- **هوية بصرية مميزة:** بورتريه دائري، عناصر مدارية متحركة، وتوقيع SVG شخصي.
-- **دعم لغتين:** العربية والإنجليزية مع اتجاهات عرض مناسبة لكل لغة.
-- **الوضع الداكن والفاتح:** تجربة متكيفة مع تفضيلات المستخدم.
-- **معرض مشاريع تفاعلي:** استعراض الأعمال من خلال مجلدات وبطاقات قابلة للتفاعل.
-- **تصميم متجاوب:** تجربة مهيأة لأجهزة الكمبيوتر والتابلت والهواتف.
-- **إمكانية الوصول:** دعم تقليل الحركة والتنقل الواضح بين أقسام الموقع.
+- **Opening sequence.** The logo is drawn in outline, fills with colour, then flies into the navigation bar.
+- **Two languages.** Arabic reads right to left and English left to right, each with its own typefaces.
+- **Two themes.** Dark and light, remembered between visits.
+- **Scroll-driven motion.** Project cards stack, headline type travels with the page, and certificate previews follow the pointer.
+- **Light to load.** Only the chosen theme and typeface are downloaded, and motion rests while it is off screen.
+- **Accessible.** Works with a keyboard and respects the reduced-motion setting.
 
-## 🚀 أبرز المشاريع
+## Built with
 
-### BRGHR — Restaurant Website
-منصة رقمية للمطاعم، بتصميم حديث وتجربة طلب تفاعلية.
+| Area | Tools |
+| --- | --- |
+| Framework | React 19, TanStack Start, TanStack Router |
+| Language | TypeScript |
+| Styling | CSS, Tailwind CSS 4 |
+| Motion | Custom scroll engine, Lenis, CSS animations |
+| Icons | Lucide, Simple Icons |
+| Build and hosting | Vite, Vercel |
 
-[استكشف المشروع](https://brghr.vercel.app)
+## Run it locally
 
-### AOU Computer Science Study Planner
-تطبيق لتنظيم الدراسة الجامعية وتتبع التقدم الأكاديمي والتخطيط للمقررات.
-
-[استكشف المشروع](https://aou-planner.vercel.app)
-
-### Scented Realms
-متجر إلكتروني للعطور يجمع بين التصميم البصري الفاخر وتجربة التسوق التفاعلية.
-
-[استكشف المشروع](https://scented-realms.vercel.app)
-
-يتضمن الموقع أيضًا أعمالًا ومشروعات في الرؤية الحاسوبية، والذكاء الاصطناعي، والتجارة الإلكترونية، والتصميم الرقمي.
-
-## 🛠️ التقنيات المستخدمة
-
-تم تطوير الموقع باستخدام مجموعة من التقنيات الحديثة:
-
-| المجال | التقنيات |
-|---|---|
-| Frontend | React 19, TypeScript |
-| Framework | TanStack Start |
-| Build Tool | Vite |
-| Styling | Tailwind CSS 4 |
-| Animation | Motion, CSS Animations |
-| UI Components | Radix UI |
-| Icons | Lucide React |
-| Routing | TanStack Router |
-| Hosting | Vercel |
-| Version Control | Git & GitHub |
-
-## 📂 أقسام الموقع
-
-يتضمن الموقع:
-
-1. **Hero:** مقدمة شخصية تفاعلية وهوية بصرية مميزة.
-2. **Projects:** معرض لأبرز المشاريع البرمجية والتصميمية.
-3. **About:** نبذة عني واهتماماتي وخلفيتي الأكاديمية.
-4. **Services:** الخدمات والمجالات التي أعمل بها.
-5. **Tech Stack:** الأدوات والتقنيات المستخدمة.
-6. **Experience & Journey:** الخبرات العملية والمسار التعليمي.
-7. **Certificates & Awards:** الشهادات والإنجازات.
-8. **Contact:** وسائل التواصل وفرص التعاون.
-
-## 💻 تشغيل المشروع محليًا
-
-يتطلب المشروع تثبيت Node.js وnpm.
-
-تحميل المستودع:
+You need Node.js 22.12 or newer.
 
 ```bash
-git clone https://github.com/okA7meed/Ahmed-Khaled-Portfolio.git
-```
-
-الدخول إلى مجلد المشروع:
-
-```bash
+git clone https://github.com/AhmedKhaledHussein/Ahmed-Khaled-Portfolio.git
 cd Ahmed-Khaled-Portfolio
-```
-
-تثبيت الاعتماديات:
-
-```bash
 npm ci
-```
-
-تشغيل بيئة التطوير:
-
-```bash
 npm run dev
 ```
 
-لبناء نسخة الإنتاج:
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates the production build |
+| `npm run lint` | Checks the code |
+| `npm run cv` | Rebuilds the CV from `docs/cv/cv.html` (needs Google Chrome) |
 
-```bash
-npm run build
+## Project structure
+
+```text
+src/
+├── components/cinema/   Page sections and the motion engine
+├── data/site.ts         Projects, services, experience and certificates
+├── i18n/                Arabic and English text
+├── themes/              Dark and light colours
+├── fonts/               Arabic typeface
+├── lib/boot.ts          Loads the chosen theme and language first
+└── routes/              Pages
+public/                  Images, certificates and the CV
+docs/                    CV source and design notes
 ```
 
-ولفحص جودة الكود:
+**Adding a project:** add one entry to `src/data/site.ts`, then two images with the same name in `public/images/projects`, ending in `-800.webp` and `-1500.webp`.
 
-```bash
-npm run lint
-```
+## Contact
 
-## 🌍 النشر والاستضافة
+I am open to opportunities in web development, AI and design.
 
-الموقع متاح عبر Vercel، مع إدارة الكود المصدري وتحديثاته من خلال GitHub.
+[Portfolio](https://ahmedkhaledhussein.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/ahmedkhaledhussein/) · [GitHub](https://github.com/AhmedKhaledHussein) · [Email](mailto:Ahmed.khaaledh@gmail.com)
 
-تتطلب التحديثات الجديدة اجتياز فحوصات البناء والتوافق مع إعدادات النشر قبل اعتمادها في بيئة الإنتاج.
-
-## 🤝 التواصل والتعاون
-
-أرحب بفرص التعاون في مشاريع الذكاء الاصطناعي، وتطوير تطبيقات الويب، والتصميم الرقمي، وبناء المنتجات التقنية.
-
-- **Portfolio:** [Ahmed Khaled Hussein](https://ahmedkhaledhussein.vercel.app/)
-- **GitHub:** [@okA7meed](https://github.com/okA7meed)
-- **LinkedIn:** [Ahmed Khaled Hussein](https://www.linkedin.com/in/ahmedkhaledhussein/).
-
----
-
-**Ahmed Khaled Hussein — © 2026**
-
-*Building intelligent systems and meaningful digital experiences.*
-
-**من الفكرة إلى التجربة، ومن التجربة إلى منتج رقمي يصنع فرقًا.**
+<div align="center">
+  <sub>© 2026 Ahmed Khaled Hussein</sub>
+</div>

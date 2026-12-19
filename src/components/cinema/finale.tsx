@@ -69,11 +69,7 @@ export function Finale() {
         </div>
         <ol>
           {gitlog.map((entry, index) => (
-            <li
-              key={entry.year}
-              data-reveal
-              style={{ "--d": `${index * 80}ms` } as React.CSSProperties}
-            >
+            <li key={index} data-reveal style={{ "--d": `${index * 80}ms` } as React.CSSProperties}>
               <time>{entry.year}</time>
               {entry.text}
             </li>

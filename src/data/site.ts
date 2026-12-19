@@ -8,7 +8,7 @@ export const profile = {
   email: "Ahmed.khaaledh@gmail.com",
   phone: "+20 104 326 3308",
   whatsapp: "+20 104 326 3308",
-  github: { handle: "okA7meed", url: "https://github.com/AhmedKhaledHussein" },
+  github: { handle: "AhmedKhaledHussein", url: "https://github.com/AhmedKhaledHussein" },
   linkedin: {
     handle: "in/ahmedkhaledhussein",
     url: "https://www.linkedin.com/in/ahmedkhaledhussein/",
@@ -146,7 +146,7 @@ export const stacks = {
 
 export const gitlog = [
   { year: "2022", text: "First lines of code — self-taught" },
-  { year: "2023", text: "Began BSc Computer Science — AOU" },
+  { year: "2024", text: "Began BSc Computer Science — AOU" },
   { year: "2024", text: "Python, ML & computer vision" },
   { year: "2025", text: "Full stack builds shipped to production" },
   { year: "2026", text: "AI engineering · open to opportunities" },
@@ -176,7 +176,7 @@ export const experience = [
     ],
   },
   {
-    period: "→ 2026",
+    period: "2024 — PRESENT",
     head: "HEAD → NOW",
     title: "Computer Science Student",
     org: "@ Arab Open University",
@@ -225,11 +225,12 @@ export const projects = [
     title: "Scented Realms",
     description:
       "A luxury perfume e-commerce concept with immersive visual design, interactive 3D details and motion.",
-    descriptionAr: "متجر عطور فاخر جاهز للإنتاج، بعناصر ثلاثية الأبعاد وحركة تفاعلية.",
+    descriptionAr:
+      "تصوّر لمتجر عطور إلكتروني فاخر، بتصميم بصري غامر وتفاصيل ثلاثية الأبعاد تفاعلية وحركة.",
     kind: { en: "Luxury e-commerce", ar: "متجر عطور فاخر" },
     image: "/images/projects/project-scented-realms.png",
     websiteUrl: "https://scented-realms.vercel.app",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "Motion", "GSAP"],
+    technologies: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Three.js", "Motion"],
   },
 ];
 
