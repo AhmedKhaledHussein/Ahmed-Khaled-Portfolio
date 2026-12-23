@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { VideosShell } from "@/components/videos/shell";
 import { seoUrl } from "@/config/seo";
-import { videoCover, videos } from "@/data/videos";
+import { liveVideos, videoCover } from "@/data/videos";
 import videosCss from "@/videos.css?url";
 
 const title = "حاجة الفيديوهات | أحمد خالد";
@@ -31,10 +31,14 @@ function VideosIndex() {
     <VideosShell>
       <div className="v-head">
         <h1>كل اللي وعدتك بيه في الفيديوهات</h1>
-        <p>اختار الفيديو اللي شفته، وهتلاقي أدواته ولينكاته وخطواته.</p>
+        <p>
+          {liveVideos.length
+            ? "اختار الفيديو اللي شفته، وهتلاقي أدواته ولينكاته وخطواته."
+            : "أول فيديو نازل قريب، وحاجته هتبقى هنا."}
+        </p>
       </div>
       <ul className="v-grid">
-        {videos.map((video, index) => (
+        {liveVideos.map((video, index) => (
           <li key={video.slug}>
             <Link to="/videos/$slug" params={{ slug: video.slug }}>
               <img

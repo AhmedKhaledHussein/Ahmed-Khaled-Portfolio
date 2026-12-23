@@ -38,6 +38,8 @@ export type VideoFix = {
 
 export type VideoEntry = {
   slug: string;
+  /** false keeps the page off the live site. Set it to true when the video is posted. */
+  published: boolean;
   /** The word people write in the comments. */
   keyword: string;
   title: string;
@@ -52,6 +54,7 @@ export type VideoEntry = {
 export const videos: VideoEntry[] = [
   {
     slug: "github",
+    published: false,
     keyword: "جيت هاب",
     title: "خدعتين في لينك GitHub",
     lead: "غيّر كلمة hub في لينك أي مشروع، وهتاخد رسمة للمشروع أو الكود كله في صفحة واحدة.",
@@ -141,6 +144,7 @@ export const videos: VideoEntry[] = [
   },
   {
     slug: "speed",
+    published: false,
     keyword: "سرعة",
     title: "12 حل يسرّعوا تطبيقك",
     lead: "كل حل بالسبب والكود، ومعاه رسالة جاهزة تديها لـ Claude أو أي AI بيشتغل على مشروعك.",
@@ -294,6 +298,7 @@ export const videos: VideoEntry[] = [
   },
   {
     slug: "brink",
+    published: false,
     keyword: "ماك",
     title: "Brink: زراير مخفية في التراك باد",
     lead: "برنامج مجاني للماك بيحوّل حواف التراك باد لأزرار صوت وسطوع وإضاءة كيبورد.",
@@ -362,6 +367,7 @@ export const videos: VideoEntry[] = [
   },
   {
     slug: "tendedero",
+    published: false,
     keyword: "حبل",
     title: "Tendedero: حبل غسيل للسكرين شوت",
     lead: "برنامج مجاني ومفتوح المصدر للماك، بيعلّق كل سكرين شوت وأي حاجة تنسخها على حبل فوق الشاشة.",
@@ -430,7 +436,10 @@ export const videos: VideoEntry[] = [
   },
 ];
 
-export const findVideo = (slug: string) => videos.find((video) => video.slug === slug);
+/** Unpublished pages stay visible on the development server, so they can be reviewed. */
+export const isLive = (video: VideoEntry) => video.published || import.meta.env.DEV;
+export const liveVideos = videos.filter(isLive);
+export const findVideo = (slug: string) => liveVideos.find((video) => video.slug === slug);
 export const videoPath = (slug: string) => `/videos/${slug}`;
 export const videoCover = (slug: string) => `/images/videos/${slug}.webp`;
 export const videoShot = (file: string) => `/images/videos/${file}.webp`;

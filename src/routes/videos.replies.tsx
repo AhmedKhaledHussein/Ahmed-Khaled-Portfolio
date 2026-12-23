@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { CopyButton } from "@/components/videos/copy-button";
 import { VideosShell } from "@/components/videos/shell";
 import { seoUrl } from "@/config/seo";
-import { videoCover, videoPath, videos } from "@/data/videos";
+import { isLive, videoCover, videoPath, videos } from "@/data/videos";
 import videosCss from "@/videos.css?url";
 
 /** Ahmed's own page: what to send for each video. Unlisted, but not protected by a password. */
@@ -36,13 +36,19 @@ function Replies() {
                 <h2>«{video.keyword}»</h2>
                 <p className="v-body">{video.title}</p>
                 <p className="v-message">{message}</p>
-                <div className="v-actions">
-                  <CopyButton text={message} label="انسخ الرسالة" strong />
-                  <CopyButton text={link} label="انسخ اللينك بس" />
-                  <Link className="v-link" to="/videos/$slug" params={{ slug: video.slug }}>
-                    افتح الصفحة
-                  </Link>
-                </div>
+                {isLive(video) ? (
+                  <div className="v-actions">
+                    <CopyButton text={message} label="انسخ الرسالة" strong />
+                    <CopyButton text={link} label="انسخ اللينك بس" />
+                    <Link className="v-link" to="/videos/$slug" params={{ slug: video.slug }}>
+                      افتح الصفحة
+                    </Link>
+                  </div>
+                ) : (
+                  <p className="v-closed">
+                    الصفحة مقفولة لحد ما الفيديو يتنشر، فماتبعتش اللينك دلوقتي.
+                  </p>
+                )}
               </div>
             </li>
           );

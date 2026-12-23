@@ -449,6 +449,11 @@
   border-radius: 16px;
   background: var(--tile);
 }
+.v-closed {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--signal-ink);
+}
 .v-actions {
   display: flex;
   flex-wrap: wrap;
