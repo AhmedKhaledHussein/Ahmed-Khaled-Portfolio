@@ -69,10 +69,15 @@ export const Route = createRootRoute({
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const nonce = useRouter().options.ssr?.nonce;
   return (
     <html lang="ar" dir="rtl" data-theme="dark" className="dark" suppressHydrationWarning>
       <head>
-        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: bootScript() }} />
+        <script
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: bootScript() }}
+        />
         <noscript>
           {fallbackStyles.map((href) => (
             <link rel="stylesheet" href={href} key={href} />

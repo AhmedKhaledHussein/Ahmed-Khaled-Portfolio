@@ -19,7 +19,7 @@ export function Projects() {
     kind: project.kind,
     stack: project.technologies,
     url: project.websiteUrl,
-    image: project.image.startsWith("http") ? project.image : project.image.replace(/\.\w+$/, ""),
+    image: project.image,
   }));
 
   useEffect(() => {

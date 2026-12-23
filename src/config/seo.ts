@@ -6,7 +6,7 @@ export const SEO = {
   title: "المهندس أحمد خالد حسين | Ahmed Khaled Hussein — Software Engineer",
   description:
     "أحمد خالد حسين (Ahmed Khaled Hussein)، مهندس برمجيات ومطور Full Stack في القاهرة، مصر. تعرف على مشروعاته في الذكاء الاصطناعي والرؤية الحاسوبية وتطوير الويب.",
-  imagePath: "/images/og-preview.png",
+  imagePath: "/images/og-preview.jpg",
 } as const;
 
 export const seoUrl = (path = "/") => new URL(path, SEO.origin).toString();
@@ -31,7 +31,7 @@ export const getIdentitySchema = () => ({
       alternateName: ["أحمد خالد حسين", "المهندس أحمد خالد حسين", "Ahmed Khaled"],
       url: seoUrl(),
       mainEntityOfPage: { "@id": `${seoUrl()}#website` },
-      image: seoUrl("/ahmed-khaled.PNG"),
+      image: seoUrl("/ahmed-khaled.webp"),
       description: SEO.description,
       jobTitle: "Software Engineer & Full Stack Developer",
       knowsAbout: [

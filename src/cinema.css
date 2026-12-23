@@ -32,15 +32,6 @@ html.lenis body {
 .cinema section {
   position: relative;
 }
-.grain {
-  /* Plain alpha, no blend mode: blending a fixed layer forces the whole page to redraw. */
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.018;
-  background: url("/images/grain.png") 0 0 / 160px;
-}
 
 /* ---------- shared type ---------- */
 .eyebrow {
@@ -1677,12 +1668,13 @@ html:lang(ar) .also span {
   position: relative;
   height: 92px;
   width: 168px;
+  contain: layout style;
 }
-.demo :is(i, b, svg *, svg) {
-  animation-play-state: paused;
-}
-.index__row[data-active] .demo :is(i, b, svg *, svg) {
-  animation-play-state: running;
+/* !important, because each illustration's own animation shorthand resets the play state. */
+.index__row:not([data-active]) .demo *,
+.index__row:not([data-active]) .demo *::before,
+.index__row:not([data-active]) .demo *::after {
+  animation-play-state: paused !important;
 }
 .demo--ai .demo__frame {
   position: absolute;
@@ -1738,6 +1730,7 @@ html:lang(ar) .also span {
   padding-inline-start: 18px;
 }
 .demo--stack i {
+  position: relative;
   display: grid;
   place-items: center start;
   height: 24px;
@@ -1746,12 +1739,20 @@ html:lang(ar) .also span {
   font: 400 11px var(--font-mono);
   background: var(--tile);
   box-shadow: inset 0 0 0 1px var(--hair-2);
+}
+.demo--stack i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  opacity: 0;
   animation: lit 2.4s var(--inout) infinite;
 }
-.demo--stack i:nth-child(2) {
+.demo--stack i:nth-child(2)::after {
   animation-delay: 0.4s;
 }
-.demo--stack i:nth-child(3) {
+.demo--stack i:nth-child(3)::after {
   animation-delay: 0.8s;
 }
 .demo--stack b {
@@ -1768,10 +1769,10 @@ html:lang(ar) .also span {
   0%,
   45%,
   100% {
-    box-shadow: inset 0 0 0 1px var(--hair-2);
+    opacity: 0;
   }
   15% {
-    box-shadow: inset 0 0 0 1.5px var(--tone);
+    opacity: 1;
   }
 }
 @keyframes request {
@@ -1833,6 +1834,14 @@ html:lang(ar) .also span {
   height: 28px;
   border-radius: 99px;
   background: rgb(var(--ink-rgb) / 16%);
+}
+.demo__switch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tone);
+  opacity: 0;
   animation: switch-on 3.4s var(--inout) infinite;
 }
 .demo__switch::after {
@@ -1844,8 +1853,7 @@ html:lang(ar) .also span {
   height: 22px;
   border-radius: 50%;
   background: #fff;
-  animation: inherit;
-  animation-name: knob;
+  animation: knob 3.4s var(--inout) infinite;
 }
 .demo__slider {
   position: relative;
@@ -1863,7 +1871,6 @@ html:lang(ar) .also span {
   transform-origin: 0 50%;
   transform: scaleX(0.35);
   animation: fill 3.4s var(--inout) infinite;
-  animation-play-state: inherit;
 }
 .demo--ui svg {
   position: absolute;
@@ -1879,11 +1886,11 @@ html:lang(ar) .also span {
   0%,
   12%,
   100% {
-    background-color: rgb(var(--ink-rgb) / 16%);
+    opacity: 0;
   }
   20%,
   85% {
-    background-color: var(--tone);
+    opacity: 1;
   }
 }
 @keyframes knob {
@@ -2958,10 +2965,18 @@ html:lang(ar) .footer__mark div {
 }
 
 /* Looping motion rests while its section is off screen. */
-.cinema [data-away] *,
-.cinema [data-away] *::before,
-.cinema [data-away] *::after {
-  animation-play-state: paused;
+.cinema [data-resting] *,
+.cinema [data-resting] *::before,
+.cinema [data-resting] *::after {
+  animation-play-state: paused !important;
+}
+/* Sections out of sight cost nothing: no layout, no paint, no graphics memory. The remembered size
+   keeps the page length exact. Certificates stay out, as their preview is fixed to the screen. */
+.cinema main > section:not(.certificates) {
+  contain-intrinsic-block-size: auto 1000px;
+}
+.cinema[data-skip] main > section:not(.certificates) {
+  content-visibility: auto;
 }
 
 /* ================= small screens ================= */

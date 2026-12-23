@@ -4,8 +4,7 @@ import { getLocalizedContent, useLanguage } from "@/i18n/language";
 import { clamp, lockScroll, useDevice } from "./engine";
 import { Split } from "./reveal";
 
-const sized = (image: string, size: "preview" | "full") =>
-  image.replace("/certificates/", `/certificates/${size}/`).replace(/\.\w+$/, ".webp");
+const previewOf = (image: string) => image.replace("/full/", "/preview/");
 
 export function Certificates() {
   const { language, t } = useLanguage();
@@ -136,7 +135,7 @@ export function Certificates() {
               <span className="certificate__arrow" aria-hidden="true">
                 <ArrowUpRight />
               </span>
-              <img src={sized(item.image, "preview")} alt="" loading="lazy" draggable={false} />
+              <img src={previewOf(item.image)} alt="" loading="lazy" draggable={false} />
             </button>
           </li>
         ))}
@@ -146,7 +145,7 @@ export function Certificates() {
           {certificates.map((item, index) => (
             <img
               key={item.id}
-              src={sized(item.image, "preview")}
+              src={previewOf(item.image)}
               alt=""
               loading="lazy"
               data-on={hovered === index || undefined}
@@ -185,7 +184,7 @@ export function Certificates() {
             <ArrowLeft aria-hidden="true" />
           </button>
           <figure key={certificate.id} onClick={(event) => event.stopPropagation()}>
-            <img src={sized(certificate.image, "full")} alt={certificate.title} draggable={false} />
+            <img src={certificate.image} alt={certificate.title} draggable={false} />
             <figcaption dir="auto">
               <strong>{certificate.title}</strong>
               <span>{certificate.org}</span>

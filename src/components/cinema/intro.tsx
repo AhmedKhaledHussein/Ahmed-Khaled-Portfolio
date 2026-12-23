@@ -20,6 +20,11 @@ export function Intro() {
     // Lay the page out now, behind the curtain, so its fonts are requested before we wait for them.
     html.removeAttribute("data-held");
     void document.body.offsetHeight;
+    // A link to a section was resolved against stand-in heights, so aim again at the real place.
+    if (window.location.hash) {
+      const section = document.getElementById(window.location.hash.slice(1));
+      if (section) window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY);
+    }
 
     const open = async () => {
       const drawn = mark.getAnimations({ subtree: true }).map((animation) => animation.finished);

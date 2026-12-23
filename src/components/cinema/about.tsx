@@ -62,7 +62,8 @@ export function About() {
       if (Math.abs(goal - shown) < 0.0005) return;
       shown = shown < 0 ? goal : shown + (goal - shown) * damp(8, dt);
       words.forEach((word, index) => {
-        word.style.opacity = (0.16 + 0.84 * clamp(shown * (words.length + 2) - index)).toFixed(3);
+        const opacity = (0.16 + 0.84 * clamp(shown * (words.length + 2) - index)).toFixed(2);
+        if (word.style.opacity !== opacity) word.style.opacity = opacity;
       });
     });
     return () => {
