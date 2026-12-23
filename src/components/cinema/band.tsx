@@ -12,7 +12,7 @@ export function Band() {
     const node = section.current;
     if (!node) return;
     const rows = [...node.querySelectorAll<HTMLElement>(".band__row")];
-    let widths = rows.map((row) => row.scrollWidth / 2);
+    let widths = rows.map((row) => (row.firstElementChild as HTMLElement).offsetWidth);
     let lastScroll = window.scrollY;
     let skew = 0;
     let painted = NaN;
@@ -27,7 +27,7 @@ export function Band() {
     };
     paint();
     const resize = new ResizeObserver(() => {
-      widths = rows.map((row) => row.scrollWidth / 2);
+      widths = rows.map((row) => (row.firstElementChild as HTMLElement).offsetWidth);
       paint();
     });
     rows.forEach((row) => resize.observe(row));
@@ -51,10 +51,10 @@ export function Band() {
   }, [language, reduced]);
 
   const row = (words: readonly string[], highlight: number, tone: string) =>
-    // The strip is two identical halves, so it can wrap without a seam.
-    [0, 1].map((half) => (
+    // One full strip, then its first words again to fill the screen while it wraps around.
+    [words, words.slice(0, 2)].map((part, half) => (
       <span className="band__half" key={half}>
-        {words.map((word, index) => (
+        {part.map((word, index) => (
           <span className="band__item" key={word}>
             <b data-tone={index === highlight ? tone : undefined}>{word}</b>
             <i />

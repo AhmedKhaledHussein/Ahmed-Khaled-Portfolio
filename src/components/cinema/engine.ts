@@ -62,7 +62,6 @@ export function onFrame(element: Element, run: FrameCallback) {
   observer ??= new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        entry.target.toggleAttribute("data-away", !entry.isIntersecting);
         for (const job of jobs.get(entry.target) ?? []) job.near = entry.isIntersecting;
       }
       wake();
@@ -95,6 +94,46 @@ export function startSmoothScroll() {
     cancelled = true;
     scroller?.destroy();
     scroller = null;
+  };
+}
+
+/**
+ * Lets everything outside the viewport rest: looping motion pauses, and the browser skips the
+ * layout, paint and graphics memory of sections that are out of sight.
+ */
+export function restOffscreen(root: HTMLElement) {
+  const sections = [...root.querySelectorAll<HTMLElement>("main > section, .footer")];
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        entry.target.toggleAttribute("data-resting", !entry.isIntersecting);
+    },
+    { rootMargin: "10% 0px" },
+  );
+  sections.forEach((section) => watcher.observe(section));
+
+  // Sections are measured at full size first, so skipping them later never moves the page.
+  let timer = 0;
+  const measure = () => {
+    root.removeAttribute("data-skip");
+    clearTimeout(timer);
+    timer = window.setTimeout(() => root.setAttribute("data-skip", ""), 600);
+  };
+  let width = window.innerWidth;
+  const onResize = () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    measure();
+  };
+  const start = () =>
+    document.documentElement.dataset["intro"] ? setTimeout(start, 300) : measure();
+  start();
+  window.addEventListener("resize", onResize);
+  return () => {
+    clearTimeout(timer);
+    watcher.disconnect();
+    window.removeEventListener("resize", onResize);
+    root.removeAttribute("data-skip");
   };
 }
 

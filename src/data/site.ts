@@ -188,7 +188,10 @@ export const experience = [
   },
 ];
 
-/** Everything about a project lives in its own entry, so adding or removing one is a single edit. */
+/**
+ * Everything about a project lives in its own entry, so adding or removing one is a single edit.
+ * `image` is a path without its ending: add <image>-800.webp and <image>-1500.webp.
+ */
 export const projects = [
   {
     title: "FOX Cinema 3D",
@@ -197,7 +200,7 @@ export const projects = [
     descriptionAr:
       "تجربة سينما غامرة: استكشاف الأفلام، وتصفّح دور العرض، واختيار المواعيد، وحجز المقاعد تفاعليًا.",
     kind: { en: "Cinema experience", ar: "تجربة سينما" },
-    image: "/images/projects/project-fox-cinema.jpg",
+    image: "/images/projects/project-fox-cinema",
     websiteUrl: "https://foxcinema-3d.vercel.app/#/home",
     technologies: ["HTML", "CSS", "JavaScript", "Three.js", "TMDb API", "Vercel"],
   },
@@ -207,7 +210,7 @@ export const projects = [
       "Modern restaurant ordering platform with real-time order tracking and admin dashboard.",
     descriptionAr: "منصة طلب مطاعم حديثة مع تتبع مباشر للطلبات ولوحة إدارة.",
     kind: { en: "Restaurant platform", ar: "منصة مطعم" },
-    image: "/images/projects/project-brghr.png",
+    image: "/images/projects/project-brghr",
     websiteUrl: "https://brghr.vercel.app",
     technologies: ["React", "TypeScript", "MongoDB", "Tailwind"],
   },
@@ -217,7 +220,7 @@ export const projects = [
       "Academic progress tracking dashboard and smart study roadmap for Arab Open University students.",
     descriptionAr: "لوحة لمتابعة التقدم الأكاديمي وخطة دراسة ذكية لطلاب الجامعة العربية المفتوحة.",
     kind: { en: "Study planner", ar: "مخطط دراسي جامعي" },
-    image: "/images/projects/project-aou-planner.png",
+    image: "/images/projects/project-aou-planner",
     websiteUrl: "https://aou-planner.vercel.app",
     technologies: ["Next.js", "TypeScript", "Tailwind", "CSS", "JavaScript"],
   },
@@ -228,7 +231,7 @@ export const projects = [
     descriptionAr:
       "تصوّر لمتجر عطور إلكتروني فاخر، بتصميم بصري غامر وتفاصيل ثلاثية الأبعاد تفاعلية وحركة.",
     kind: { en: "Luxury e-commerce", ar: "متجر عطور فاخر" },
-    image: "/images/projects/project-scented-realms.png",
+    image: "/images/projects/project-scented-realms",
     websiteUrl: "https://scented-realms.vercel.app",
     technologies: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Three.js", "Motion"],
   },
@@ -247,8 +250,8 @@ export const certifications = [
 
 /**
  * Reusable certificate gallery data.
- * `image` points to the file in public/certificates/ (.jpg/.jpeg/.png/.webp).
- * If a file is missing, the component falls back to /certificates/placeholder.webp.
+ * `image` is the large picture in public/certificates/full. A 640px copy with the same name
+ * goes in public/certificates/preview. Both are WebP.
  * `url` is optional and may hold a link to the source/issuer page.
  * Adding a new certificate requires adding one object here.
  */
@@ -257,63 +260,63 @@ export const certificates = [
     id: "cert-1",
     title: "CS50x: Introduction to Computer Science",
     org: "Harvard University / CS50",
-    image: "/certificates/certificate-1.jpg",
+    image: "/certificates/full/certificate-1.webp",
     url: null,
   },
   {
     id: "cert-2",
     title: "Full-Stack Development (Nodejs)",
     org: "MTEC – Modern Technology",
-    image: "/certificates/certificate-2.png",
+    image: "/certificates/full/certificate-2.webp",
     url: null,
   },
   {
     id: "cert-3",
     title: "Intermediate English Language Level",
     org: "Arab Open University - Egypt",
-    image: "/certificates/certificate-3.png",
+    image: "/certificates/full/certificate-3.webp",
     url: null,
   },
   {
     id: "cert-4",
     title: "Responsive Web Design",
     org: "freeCodeCamp",
-    image: "/certificates/certificate-4.jpg",
+    image: "/certificates/full/certificate-4.webp",
     url: null,
   },
   {
     id: "cert-5",
     title: "Fundamentals and Applications in Artificial Intelligence",
     org: "The British University in Egypt (BUE) - SCE",
-    image: "/certificates/certificate-5.png",
+    image: "/certificates/full/certificate-5.webp",
     url: null,
   },
   {
     id: "cert-6",
     title: "1 Million Prompters - Prompt Engineering",
     org: "Dubai Future Foundation / Dubai Centre for Artificial Intelligence",
-    image: "/certificates/certificate-6.jpg",
+    image: "/certificates/full/certificate-6.webp",
     url: null,
   },
   {
     id: "cert-7",
     title: "Cybersecurity For All",
     org: "Mahara-Tech (ITI Platform) & EG CERT",
-    image: "/certificates/certificate-7.jpg",
+    image: "/certificates/full/certificate-7.webp",
     url: null,
   },
   {
     id: "cert-8",
     title: "Modern JavaScript: ES6 and beyond",
     org: "Mahara-Tech (Information Technology Institute)",
-    image: "/certificates/certificate-8.png",
+    image: "/certificates/full/certificate-8.webp",
     url: null,
   },
   {
     id: "cert-9",
     title: "English Language Course Level",
     org: "The American University in Cairo (AUC)",
-    image: "/certificates/certificate-9.jpg",
+    image: "/certificates/full/certificate-9.webp",
     url: null,
   },
 ];

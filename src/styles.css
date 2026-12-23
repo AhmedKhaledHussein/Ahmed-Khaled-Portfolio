@@ -3,6 +3,8 @@
 /* The page uses none of the UI kit, so its utilities stay out of the download.
    Remove this line if a component from components/ui is ever placed on a page. */
 @source not "./components/ui";
+@source not "../docs";
+@source not "../videos";
 @import "./typography.css";
 @import "./themes.css";
 @import "./cinema.css";

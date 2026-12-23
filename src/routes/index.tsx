@@ -4,7 +4,12 @@ import { About } from "@/components/cinema/about";
 import { Band } from "@/components/cinema/band";
 import { Certificates } from "@/components/cinema/certificates";
 import { Contact } from "@/components/cinema/contact";
-import { scrollToId, startSmoothScroll, useDevice } from "@/components/cinema/engine";
+import {
+  restOffscreen,
+  scrollToId,
+  startSmoothScroll,
+  useDevice,
+} from "@/components/cinema/engine";
 import { Finale } from "@/components/cinema/finale";
 import { Footer } from "@/components/cinema/footer";
 import { Hero } from "@/components/cinema/hero";
@@ -61,6 +66,8 @@ function Portfolio() {
   useReveals(root);
   useImageProtection();
   useEffect(() => (reduced ? undefined : startSmoothScroll()), [reduced]);
+  // The other language has other heights, so sections are measured again after a switch.
+  useEffect(() => (root.current ? restOffscreen(root.current) : undefined), [language]);
 
   // Every in-page link shares one eased scroll.
   const onClick = (event: React.MouseEvent) => {
@@ -78,7 +85,6 @@ function Portfolio() {
       <a className="skip-link" href="#main">
         {language === "ar" ? "تخطي إلى المحتوى" : "Skip to content"}
       </a>
-      <i className="grain" aria-hidden="true" />
       <Nav />
       <main id="main">
         <Hero />
