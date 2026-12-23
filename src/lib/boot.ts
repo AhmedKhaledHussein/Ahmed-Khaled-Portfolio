@@ -2,6 +2,8 @@
  * Decides, before first paint, which theme and which language the visitor gets, and requests
  * only the files that choice needs. Switching later fetches the other set on demand.
  * A saved choice wins; without one, both follow the device.
+ * The pages under /videos are Arabic only and are opened from a message, so they always get
+ * Arabic and skip the opening sequence.
  */
 import darkCss from "../themes/dark.css?url&no-inline";
 import lightCss from "../themes/light.css?url&no-inline";
@@ -28,9 +30,10 @@ function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
 var t=read(themeKey);if(!themes[t])t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
 var l=new URLSearchParams(location.search).get("lang");if(!fonts[l])l=read(languageKey);
 if(!fonts[l]){l="en";var n=navigator.languages||[navigator.language];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(fonts[c]){l=c;break}}}
+var v=(location.pathname+"/").indexOf("/videos/")===0;if(v)l="ar";
 h.setAttribute("data-theme",t);h.classList.toggle("dark",t==="dark");h.style.colorScheme=t;
 h.lang=l;h.dir=l==="ar"?"rtl":"ltr";h.setAttribute("data-boot","pending");
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){h.setAttribute("data-intro","play");h.setAttribute("data-held","")}
+if(!v&&!matchMedia("(prefers-reduced-motion: reduce)").matches){h.setAttribute("data-intro","play");h.setAttribute("data-held","")}
 setTimeout(function(){if(h.getAttribute("data-boot")!=="pending")return;h.setAttribute("data-boot","expired");h.removeAttribute("data-intro");h.removeAttribute("data-held")},6000);
 function sheet(id,href){return '<link rel="stylesheet" id="'+id+'" href="'+href+'">'}
 function font(w){return '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/thmanyah/thmanyah-'+w+'.woff2">'}
