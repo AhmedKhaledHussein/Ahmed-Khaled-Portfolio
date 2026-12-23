@@ -585,6 +585,66 @@ html:lang(ar) .nav__links a {
     color: inherit;
   }
 }
+/* theme change: the new page is revealed by a growing circle (see use-theme.tsx) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+/* language change: the new language sweeps in along its reading direction over a softened page */
+html[data-language-switch]::view-transition-old(root) {
+  animation: language-out 0.8s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+html[data-language-switch="ar"]::view-transition-new(root) {
+  animation: language-in-rtl 0.8s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+html[data-language-switch="en"]::view-transition-new(root) {
+  animation: language-in-ltr 0.8s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+@keyframes language-out {
+  to {
+    opacity: 0.35;
+    filter: blur(6px);
+    transform: scale(0.985);
+  }
+}
+@keyframes language-in-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+    filter: blur(8px);
+  }
+  60% {
+    filter: blur(0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes language-in-ltr {
+  from {
+    clip-path: inset(0 100% 0 0);
+    filter: blur(8px);
+  }
+  60% {
+    filter: blur(0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+html[data-theme-switch] .preference > .nav__icon svg {
+  animation: theme-turn 0.8s var(--out);
+}
+@keyframes theme-turn {
+  from {
+    transform: rotate(-120deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
 /* theme and language pickers */
 .preference {
   position: relative;
@@ -678,6 +738,16 @@ html:lang(ar) .nav__links a {
 }
 [aria-checked="true"] > .preference__check {
   opacity: 1;
+}
+/* Narrow screens: the pickers open centred under the whole bar, so they never leave the screen. */
+@media (max-width: 600px) {
+  .preference {
+    position: static;
+  }
+  .preference__menu {
+    top: calc(100% + 10px);
+    width: min(260px, 100%);
+  }
 }
 @media (hover: hover) {
   .preference__menu button:hover {

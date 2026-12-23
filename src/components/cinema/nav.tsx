@@ -3,6 +3,7 @@ import { ArrowUpRight, Languages, Menu, MonitorSmartphone, Moon, Sun, X } from "
 import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/i18n/language";
 import { getCinemaCopy } from "@/i18n/cinema-copy";
+import { ensureFonts } from "@/lib/boot";
 import { lockScroll } from "./engine";
 import { Logo } from "./logo";
 import { PreferenceMenu } from "./preference-menu";
@@ -79,6 +80,7 @@ export function Nav() {
           icon={<Languages aria-hidden="true" />}
           value={languageChoice}
           onChange={setLanguage}
+          onOpen={() => void ensureFonts(arabic ? "en" : "ar")}
           options={[
             {
               value: "device",

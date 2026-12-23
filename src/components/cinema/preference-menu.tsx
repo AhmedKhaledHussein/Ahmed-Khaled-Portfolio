@@ -6,8 +6,8 @@ export type PreferenceOption<Value extends string> = {
   label: string;
   icon: ReactNode;
   /** What the option currently amounts to, e.g. "Dark" beside "Match device". */
-  hint?: string;
-  lang?: string;
+  hint?: string | undefined;
+  lang?: string | undefined;
 };
 
 /** A navigation icon that opens a short list of choices, one of them always checked. */
@@ -17,12 +17,16 @@ export function PreferenceMenu<Value extends string>({
   value,
   options,
   onChange,
+  onOpen,
 }: {
   label: string;
   icon: ReactNode;
   value: Value;
   options: PreferenceOption<Value>[];
-  onChange: (value: Value) => void;
+  /** `from` is the centre of the icon, for effects that start where the visitor clicked. */
+  onChange: (value: Value, from: { x: number; y: number }) => void;
+  /** Runs as the menu opens, to fetch what a choice will need before it is made. */
+  onOpen?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const host = useRef<HTMLDivElement>(null);
@@ -77,7 +81,10 @@ export function PreferenceMenu<Value extends string>({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!open) onOpen?.();
+          setOpen(!open);
+        }}
       >
         {icon}
       </button>
@@ -99,7 +106,11 @@ export function PreferenceMenu<Value extends string>({
             lang={option.lang}
             tabIndex={-1}
             onClick={() => {
-              onChange(option.value);
+              const box = trigger.current?.getBoundingClientRect();
+              onChange(option.value, {
+                x: box ? box.left + box.width / 2 : window.innerWidth / 2,
+                y: box ? box.top + box.height / 2 : 0,
+              });
               close();
             }}
           >

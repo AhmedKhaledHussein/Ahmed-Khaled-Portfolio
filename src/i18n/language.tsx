@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { LANGUAGE_STORAGE_KEY, ensureFonts } from "@/lib/boot";
 import {
   certificates as sourceCertificates,
@@ -635,22 +636,33 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setChoiceState(isLanguage(asked) ? asked : readLanguageChoice());
   }, []);
 
-  const show = useCallback((next: Language) => {
+  const show = useCallback((next: Language, animate = false) => {
     wanted.current = next;
     // The other language's type is fetched first, so the text never appears in a stand-in font.
     void ensureFonts(next).then(() => {
       if (wanted.current !== next) return;
       const html = document.documentElement;
-      html.lang = next;
-      html.dir = next === "ar" ? "rtl" : "ltr";
-      setLanguageState(next);
+      const apply = () => {
+        html.lang = next;
+        html.dir = next === "ar" ? "rtl" : "ltr";
+        setLanguageState(next);
+      };
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!animate || still || html.lang === next || !document.startViewTransition) {
+        apply();
+        return;
+      }
+      // The new language sweeps across in its own reading direction (see cinema.css).
+      html.dataset["languageSwitch"] = next;
+      const transition = document.startViewTransition(() => flushSync(apply));
+      void transition.finished.finally(() => delete html.dataset["languageSwitch"]);
     });
   }, []);
 
   const setChoice = useCallback(
     (next: LanguageChoice) => {
       setChoiceState(next);
-      show(resolveLanguage(next));
+      show(resolveLanguage(next), true);
       try {
         if (next === "device") window.localStorage.removeItem(LANGUAGE_STORAGE_KEY);
         else window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
