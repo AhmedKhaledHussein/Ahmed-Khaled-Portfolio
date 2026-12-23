@@ -14,6 +14,15 @@ export const Route = createFileRoute("/videos/replies")({
   component: Replies,
 });
 
+const opening = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Africa/Cairo",
+});
+
 const COMMENT = "بعتلك كل حاجة على الخاص 👌 لو مش ظاهرة، بص في طلبات الرسايل.";
 const COMMENT_BIO = "كل حاجة في لينك البايو 👌 افتح صفحة الفيديوهات واختار الفيديو ده.";
 
@@ -46,7 +55,7 @@ function Replies() {
                   </div>
                 ) : (
                   <p className="v-closed">
-                    الصفحة مقفولة لحد ما الفيديو يتنشر، فماتبعتش اللينك دلوقتي.
+                    اللينك هيفتح لوحده {opening.format(new Date(video.opensAt))}، فماتبعتوش قبلها.
                   </p>
                 )}
               </div>
