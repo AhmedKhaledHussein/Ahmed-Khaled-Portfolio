@@ -12,7 +12,7 @@ export type VideoBlock =
   | { type: "steps"; title: string; items: string[] }
   | { type: "table"; title: string; rows: [string, string][] }
   | { type: "github"; title: string; body: string }
-  | { type: "copy"; title: string; body: string; text: string }
+  | { type: "copy"; title: string; body: string; text: string; command?: true }
   | { type: "fixes"; title: string; body: string; items: VideoFix[] }
   | { type: "note"; title: string; body: string };
 
@@ -27,8 +27,9 @@ export type VideoShot = {
 };
 
 export type VideoFix = {
-  /** Picture in public/images/videos, 720×647. */
+  /** Picture in public/images/videos, 720×647 unless imageHeight says otherwise. */
   image: string;
+  imageHeight?: number;
   title: string;
   why: string;
   how: string;
@@ -52,6 +53,467 @@ export type VideoEntry = {
 };
 
 export const videos: VideoEntry[] = [
+  {
+    slug: "reactbits",
+    opensAt: "2027-01-12T18:30:00+02:00",
+    keyword: "حركة",
+    title: "أحلى 10 حركات من React Bits",
+    lead: "كل حركة بصورتها وأمر التركيب، ومعاها رسالة جاهزة تخلّي Claude يركّبها في مشروعك.",
+    message:
+      "أهلًا! 👋\nدي أحلى 10 حركات من فيديو React Bits، كل واحدة بأمر التركيب ورسالة جاهزة لـ Claude:\n{link}\n\nابدأ بواحدة بس في أول الصفحة، وشوف الفرق.",
+    blocks: [
+      {
+        type: "links",
+        title: "الموقع",
+        items: [
+          {
+            name: "React Bits",
+            url: "https://reactbits.dev",
+            note: "أكتر من 200 حركة ومكوّن مجاني. جرّب كل حركة وغيّر ألوانها قبل ما تنسخها.",
+          },
+          {
+            name: "الكود على GitHub",
+            url: "https://github.com/DavidHDev/react-bits",
+            note: "الكود والرخصة كاملة.",
+          },
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكل الموقع",
+        items: [
+          {
+            file: "reactbits-site",
+            width: 1280,
+            height: 800,
+            alt: "الصفحة الرئيسية لموقع React Bits",
+            caption: "موقع React Bits",
+            url: "https://reactbits.dev",
+          },
+        ],
+      },
+      {
+        type: "steps",
+        title: "التركيب",
+        items: [
+          "لازم يكون عندك مشروع React. الأوامر هنا لنسخة TypeScript وTailwind.",
+          "لو أول مرة تستخدم shadcn في المشروع، شغّل npx shadcn@latest init الأول.",
+          "انسخ أمر الحركة وشغّله في فولدر المشروع. الملف هينزل جوّه الـ components.",
+          "مش شغّال بـ TypeScript أو Tailwind؟ غيّر آخر الأمر: JS بدل TS، وCSS بدل TW.",
+        ],
+      },
+      {
+        type: "fixes",
+        title: "الحركات",
+        body: "دوس على أي حركة عشان تشوف شكلها وأمر التركيب والرسالة.",
+        items: [
+          {
+            image: "reactbits-splittext",
+            imageHeight: 302,
+            title: "SplitText",
+            why: "العنوان بيظهر حرف حرف.",
+            how: "استخدمه للعنوان الرئيسي بس. مع العربي، قسّم بالكلمات مش بالحروف، عشان الحروف ماتتفكش من بعض.",
+            code: "npx shadcn@latest add @react-bits/SplitText-TS-TW",
+            prompt:
+              "ركّب SplitText من React Bits بالأمر ده: npx shadcn@latest add @react-bits/SplitText-TS-TW\nاستخدمه على العنوان الرئيسي في أول الصفحة بس. لو العنوان عربي، قسّم بالكلمات مش بالحروف. اقرا الـ props من الملف اللي نزل، ووقّف الحركة للي مفعّل prefers-reduced-motion.",
+          },
+          {
+            image: "reactbits-blurtext",
+            imageHeight: 302,
+            title: "BlurText",
+            why: "الكلام بيبدأ مغبّش وبيوضح واحدة واحدة.",
+            how: "حلو للجملة اللي تحت العنوان. خليه بالكلمات مع العربي.",
+            code: "npx shadcn@latest add @react-bits/BlurText-TS-TW",
+            prompt:
+              "ركّب BlurText من React Bits بالأمر ده: npx shadcn@latest add @react-bits/BlurText-TS-TW\nاستخدمه على الجملة اللي تحت العنوان الرئيسي، بالكلمات مش بالحروف. اقرا الـ props من الملف اللي نزل، وخلي الكلام يظهر مرة واحدة بس.",
+          },
+          {
+            image: "reactbits-shinytext",
+            imageHeight: 302,
+            title: "ShinyText",
+            why: "لمعة بتعدّي على الكلام.",
+            how: "حطها على كلمة صغيرة زي «جديد» أو «عرض»، مش على فقرة كاملة.",
+            code: "npx shadcn@latest add @react-bits/ShinyText-TS-TW",
+            prompt:
+              "ركّب ShinyText من React Bits بالأمر ده: npx shadcn@latest add @react-bits/ShinyText-TS-TW\nاستخدمه على الـ badge الصغير اللي فوق العنوان، بلون البراند بتاعي، وبسرعة هادية. اتأكد إن الكلام يفضل مقروء طول الحركة.",
+          },
+          {
+            image: "reactbits-countup",
+            imageHeight: 302,
+            title: "CountUp",
+            why: "الرقم بيعدّ لحد ما يوصل لقيمته.",
+            how: "للأرقام الحقيقية عندك، زي عدد العملاء أو المشاريع.",
+            code: "npx shadcn@latest add @react-bits/CountUp-TS-TW",
+            prompt:
+              "ركّب CountUp من React Bits بالأمر ده: npx shadcn@latest add @react-bits/CountUp-TS-TW\nاستخدمه على الأرقام الموجودة في قسم الإحصائيات، ويبدأ العدّ لما القسم يظهر على الشاشة. ماتغيّرش أي رقم ولا تألّف أرقام جديدة.",
+          },
+          {
+            image: "reactbits-aurora",
+            imageHeight: 302,
+            title: "Aurora",
+            why: "خلفية ألوانها بتتحرّك زي الشفق.",
+            how: "حطها ورا أول قسم بس، واختار 3 ألوان من البراند بتاعك.",
+            code: "npx shadcn@latest add @react-bits/Aurora-TS-TW",
+            prompt:
+              "ركّب Aurora من React Bits بالأمر ده: npx shadcn@latest add @react-bits/Aurora-TS-TW\nحطها خلفية لأول قسم في الصفحة بألوان البراند بتاعي، ورا المحتوى ومن غير ما تمنع الضغط على الزراير. حمّلها lazy، واعرض لون ثابت للي مفعّل prefers-reduced-motion.",
+          },
+          {
+            image: "reactbits-threads",
+            imageHeight: 302,
+            title: "Threads",
+            why: "خيوط بتتموّج في الخلفية.",
+            how: "أهدى من Aurora، وبتليق على الخلفيات الغامقة.",
+            code: "npx shadcn@latest add @react-bits/Threads-TS-TW",
+            prompt:
+              "ركّب Threads من React Bits بالأمر ده: npx shadcn@latest add @react-bits/Threads-TS-TW\nحطها خلفية لقسم واحد بلون البراند، واتأكد إن الكلام اللي فوقها مقروء. وقّف الحركة لما القسم يخرج من الشاشة.",
+          },
+          {
+            image: "reactbits-tiltedcard",
+            imageHeight: 302,
+            title: "TiltedCard",
+            why: "كارت بيميل مع الماوس.",
+            how: "لصور المشاريع أو المنتجات. على الموبايل مفيش ماوس، فخلي الكارت واضح وهو ثابت.",
+            code: "npx shadcn@latest add @react-bits/TiltedCard-TS-TW",
+            prompt:
+              "ركّب TiltedCard من React Bits بالأمر ده: npx shadcn@latest add @react-bits/TiltedCard-TS-TW\nاستخدمه لصور المشاريع في موقعي، بميل بسيط. على شاشات اللمس اعرض الكارت ثابت، وخلي اللينكات شغالة من الكيبورد.",
+          },
+          {
+            image: "reactbits-spotlightcard",
+            imageHeight: 302,
+            title: "SpotlightCard",
+            why: "نور خفيف بيمشي ورا الماوس جوّه الكارت.",
+            how: "مناسب لكروت المميزات أو الأسعار.",
+            code: "npx shadcn@latest add @react-bits/SpotlightCard-TS-TW",
+            prompt:
+              "ركّب SpotlightCard من React Bits بالأمر ده: npx shadcn@latest add @react-bits/SpotlightCard-TS-TW\nحوّل كروت المميزات عندي ليه من غير ما تغيّر المحتوى، ولون النور يبقى لون البراند بشفافية خفيفة.",
+          },
+          {
+            image: "reactbits-magnet",
+            imageHeight: 302,
+            title: "Magnet",
+            why: "الزرار بيقرّب من الماوس كأنه مغناطيس.",
+            how: "استخدمه لزرار واحد مهم في الصفحة.",
+            code: "npx shadcn@latest add @react-bits/Magnet-TS-TW",
+            prompt:
+              "ركّب Magnet من React Bits بالأمر ده: npx shadcn@latest add @react-bits/Magnet-TS-TW\nلفّ بيه الزرار الأساسي في أول الصفحة بس، بحركة خفيفة. اتأكد إن الضغط عليه شغّال من الماوس والكيبورد واللمس.",
+          },
+          {
+            image: "reactbits-dock",
+            imageHeight: 302,
+            title: "Dock",
+            why: "شريط أيقونات بيكبر زي بتاع الماك.",
+            how: "حلو لبورتفوليو أو لوحة تحكم. لو حطيته قايمة أساسية، اكتب اسم كل أيقونة.",
+            code: "npx shadcn@latest add @react-bits/Dock-TS-TW",
+            prompt:
+              "ركّب Dock من React Bits بالأمر ده: npx shadcn@latest add @react-bits/Dock-TS-TW\nاعمل بيه شريط تنقّل بأقسام موقعي، وكل أيقونة ليها اسم واضح وaria-label. على الموبايل اعرض قايمة عادية بدل التكبير.",
+          },
+        ],
+      },
+      {
+        type: "note",
+        title: "خد بالك",
+        body: "حركة أو اتنين في الصفحة كفاية، الكتير بيتقّل الموقع وبيشتّت. وتقدر تستخدمها في شغل العملاء، بس الرخصة بتمنع إنك تبيع الحركات نفسها.",
+      },
+    ],
+  },
+  {
+    slug: "dot",
+    opensAt: "2027-01-09T18:30:00+02:00",
+    keyword: "نقطة",
+    title: "زرار النقطة في GitHub",
+    lead: "دوس نقطة في أي مشروع على GitHub، وهيفتح في محرر شبه VS Code جوّه المتصفح.",
+    message:
+      "أهلًا! 👋\nدي اختصارات GitHub اللي في الفيديو، ومعاها الحل لو زرار النقطة ما اشتغلش:\n{link}\n\nلازم تكون عامل تسجيل دخول على GitHub عشان المحرر يفتح.",
+    blocks: [
+      {
+        type: "steps",
+        title: "جرّبها دلوقتي",
+        items: [
+          "سجّل دخولك على GitHub من الكمبيوتر، وافتح أي مشروع.",
+          "حوّل الكيبورد إنجليزي، ودوس على زرار النقطة.",
+          "ما اشتغلش؟ في اللينك غيّر github.com لـ github.dev ودوس Enter.",
+        ],
+      },
+      {
+        type: "links",
+        title: "لينكات",
+        items: [
+          {
+            name: "افتح مشروع جاهز للتجربة",
+            url: "https://github.dev/karpathy/nanoGPT",
+            note: "نفس المشروع اللي في الفيديو. هيطلب منك تسجيل دخول GitHub.",
+          },
+          {
+            name: "شرح GitHub الرسمي",
+            url: "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor",
+            note: "كل اللي المحرر بيعمله، واللي مابيعملوش.",
+          },
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكله إيه؟",
+        items: [
+          {
+            file: "dot-app",
+            width: 1080,
+            height: 1000,
+            alt: "رسم للمحرر وفيه ملفات مشروع nanoGPT على الشمال والكود على اليمين",
+            caption: "رسم توضيحي للمحرر من الفيديو",
+          },
+          {
+            file: "dot-site",
+            width: 1280,
+            height: 800,
+            alt: "صفحة شرح المحرر في GitHub Docs",
+            caption: "صفحة الشرح في GitHub Docs",
+            url: "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor",
+          },
+        ],
+      },
+      {
+        type: "table",
+        title: "الاختصارات",
+        rows: [
+          [".", "يفتح المشروع في المحرر، في نفس التاب"],
+          ["Shift + .", "يفتحه في تاب جديد"],
+          ["T", "دوّر على ملف بالاسم"],
+          ["L", "روح لسطر معيّن في الملف"],
+          ["W", "غيّر الـ branch"],
+          ["Y", "لينك ثابت للنسخة دي من الملف"],
+          ["B", "مين كتب كل سطر (Blame)"],
+          ["/", "البحث"],
+          ["G ثم C", "تاب الكود"],
+          ["G ثم I", "تاب الـ Issues"],
+          ["G ثم P", "تاب الـ Pull requests"],
+          ["?", "كل الاختصارات المتاحة في الصفحة اللي فاتحها"],
+        ],
+      },
+      {
+        type: "steps",
+        title: "تعمل Commit إزاي؟",
+        items: [
+          "عدّل في الملف، وبعدها افتح Source Control من الشريط اللي على الشمال.",
+          "دوس + جنب الملف عشان تضيفه.",
+          "اكتب وصف قصير للتعديل، ودوس Commit & Push.",
+        ],
+      },
+      {
+        type: "note",
+        title: "خد بالك",
+        body: "المحرر للقراية والتعديل السريع: مفيش Terminal ومش هيشغّل المشروع. والتعديلات بتتحفظ في المتصفح بس لحد ما تعمل Commit. لو المشروع مش بتاعك، التعديل محتاج نسخة عندك (Fork) الأول.",
+      },
+    ],
+  },
+  {
+    slug: "security",
+    opensAt: "2027-01-07T18:30:00+02:00",
+    keyword: "أمان",
+    title: "10 حاجات تراجعها قبل ما تنشر",
+    lead: "عشر ثغرات منتشرة في المواقع اللي بتتعمل بالـ AI. كل واحدة بالكود ورسالة جاهزة لـ Claude.",
+    message:
+      "أهلًا! 👋\nدي العشر حاجات اللي في فيديو الأمان، كل واحدة بالكود ورسالة جاهزة تنسخها لـ Claude:\n{link}\n\nابدأ بأول أربعة، دول اللي بيسرّبوا البيانات.",
+    blocks: [
+      {
+        type: "steps",
+        title: "قبل ما تبدأ",
+        items: [
+          "اعمل Commit لمشروعك، عشان تقدر ترجع لو حاجة وقفت.",
+          "اعمل حسابين تجربة على موقعك. هتحتاجهم عشان تتأكد إن محدش بيشوف بيانات غيره.",
+          "نفّذ واحدة واحدة، وجرّب الموقع بعد كل واحدة.",
+        ],
+      },
+      {
+        type: "fixes",
+        title: "العشرة",
+        body: "دوس على أي واحدة عشان تشوف الكود والرسالة.",
+        items: [
+          {
+            image: "security-1",
+            title: "شيل المفاتيح السرية من كود المتصفح",
+            why: "أي حاجة في كود المتصفح، أي حد يقدر يقراها.",
+            how: "خلي المفتاح في السيرفر، والمتصفح يكلّم السيرفر بتاعك. لو المفتاح اتنشر قبل كده، الغيه واعمل واحد جديد، لأن مسحه من الكود مش كفاية.",
+            code: "// server only\nconst key = process.env.API_KEY;\n\n// NEXT_PUBLIC_* and VITE_* reach the browser",
+            prompt:
+              "دوّر في الكود وفي تاريخ الـ git على أي مفتاح أو token أو كلمة سر. قولي أنهي واحد بيوصل للمتصفح، وانقل النداء بتاعه لـ endpoint في السيرفر. اعملي قايمة بالمفاتيح اللي لازم ألغيها وأعمل غيرها، من غير ما تطبع قيمتها كاملة.",
+          },
+          {
+            image: "security-2",
+            title: "فعّل RLS على كل جدول في Supabase",
+            why: "من غيره، اللي معاه المفتاح العام ممكن يقرا الجدول كله.",
+            how: "فعّله، واكتب policy تحدد مين يشوف إيه. لو فعّلته من غير policy، محدش هيشوف حاجة من المتصفح.",
+            code: 'alter table orders enable row level security;\n\ncreate policy "own orders"\non orders for select\nto authenticated\nusing ((select auth.uid()) = user_id);',
+            prompt:
+              "راجع كل جداول Supabase وقولي أنهي جدول الـ RLS مقفول فيه أو الـ policy بتاعته مفتوحة للكل. اكتب migration يفعّل RLS، وpolicies منفصلة للقراية والإضافة والتعديل والمسح. اتأكد إن مفتاح service_role مش موجود في كود المتصفح. وريني الـ migration قبل ما تشغّله.",
+          },
+          {
+            image: "security-3",
+            title: "غيّر الرقم اللي في اللينك",
+            why: "لو لينك invoices/1042 فتحلك فاتورة حد تاني، دي ثغرة اسمها IDOR.",
+            how: "كل طلب لازم يتأكد إن الحاجة دي بتاعة المستخدم اللي فاتح.",
+            code: "const invoice = await db.invoice.findFirst({\n  where: { id, userId: session.user.id },\n});\nif (!invoice) return notFound();",
+            prompt:
+              "راجع كل endpoint أو صفحة بتاخد id من اللينك أو من الطلب. اتأكد إن الـ query بتتحقق إن السجل ملك المستخدم الحالي من الـ session، مش من id جاي من المتصفح. ضيف test بحسابين: الأول مايقدرش يفتح بيانات التاني.",
+          },
+          {
+            image: "security-4",
+            title: "راجع الصلاحيات في السيرفر",
+            why: "إخفاء زرار الأدمن مابيمنعش حد يبعت الطلب بنفسه.",
+            how: "في أول كل endpoint حساس، اتأكد مين المستخدم وصلاحيته إيه.",
+            code: 'const user = await requireUser(request);\nif (user.role !== "admin") {\n  return new Response("Forbidden", { status: 403 });\n}',
+            prompt:
+              "اعملي جدول بكل الـ endpoints والـ server actions: مين المفروض يستخدمها، والتحقق موجود في السيرفر ولا في الواجهة بس. ضيف التحقق الناقص في مكان واحد مشترك، ورجّع 401 للي مش مسجّل و403 للي مالوش صلاحية.",
+          },
+          {
+            image: "security-5",
+            title: "ابعد كلام المستخدم عن أوامر الداتابيز",
+            why: "لو كلامه اتلزق في الأمر، ممكن يغيّر الأمر نفسه. دي SQL Injection.",
+            how: "ابعت القيمة منفصلة عن الأمر، والمكتبة هتتعامل معاها كنص.",
+            code: 'await db.query(\n  "SELECT * FROM users WHERE name = $1",\n  [input],\n);',
+            prompt:
+              "دوّر على أي SQL بيتبني بلزق نصوص أو template string فيها متغيرات، وعلى أي raw query في الـ ORM. حوّلهم لـ parameterized queries. لو اسم عمود أو ترتيب جاي من المستخدم، اسمح بقايمة محددة بس.",
+          },
+          {
+            image: "security-6",
+            title: "نضّف كلام المستخدم قبل ما تعرضه",
+            why: "لو اتعرض كـ HTML، ممكن يشغّل كود عند باقي الزوار. دي XSS.",
+            how: "اعرضه كنص عادي. لو محتاج HTML فعلًا، نضّفه بمكتبة زي DOMPurify.",
+            code: "// safe: shown as plain text\n<div>{comment.text}</div>\n\n// if you really need HTML\nDOMPurify.sanitize(html);",
+            prompt:
+              "دوّر على dangerouslySetInnerHTML وinnerHTML وأي مكان بيعرض محتوى جاي من مستخدم. حوّله لنص عادي، ولو لازم HTML نضّفه بـ DOMPurify. راجع كمان اللينكات اللي المستخدم بيدخلها، واسمح بـ http وhttps بس.",
+          },
+          {
+            image: "security-7",
+            title: "حط حد لمحاولات الدخول",
+            why: "من غير حد، برنامج يقدر يجرّب آلاف كلمات السر.",
+            how: "اسمح بعدد محاولات قليل في الربع ساعة، ورجّع 429 بعدها. نفس الفكرة لنسيت كلمة السر وأكواد التحقق.",
+            code: 'const limit = new Ratelimit({\n  redis,\n  limiter: Ratelimit.slidingWindow(5, "15 m"),\n});\n\nconst { success } = await limit.limit(`login:${ip}:${email}`);\nif (!success) return new Response("Try later", { status: 429 });',
+            prompt:
+              "ضيف rate limiting على تسجيل الدخول، وإنشاء الحساب، ونسيت كلمة السر، وأكواد التحقق، وأي endpoint بيكلّف فلوس زي الـ AI. احسب على الـ IP والحساب مع بعض، وخزّن العداد في مكان مشترك زي Redis مش في الذاكرة. رسالة الخطأ ماتقولش الإيميل مسجّل ولا لأ.",
+          },
+          {
+            image: "security-8",
+            title: "افحص أي ملف بيترفع",
+            why: "اسم الملف ونوعه جايين من المستخدم، وممكن يكونوا غلط عن قصد.",
+            how: "حدد الحجم والأنواع المسموحة، واتأكد من محتوى الملف نفسه، واحفظه باسم جديد.",
+            code: 'const MAX = 5 * 1024 * 1024;\nif (file.size > MAX) throw new Error("Too large");\n\nconst bytes = new Uint8Array(await file.arrayBuffer());\nconst type = await fileTypeFromBuffer(bytes);\nif (!["image/png", "image/jpeg"].includes(type?.mime ?? ""))\n  throw new Error("Not allowed");\n\nconst name = `${crypto.randomUUID()}.${type.ext}`;',
+            prompt:
+              "راجع كل مكان بيرفع ملفات. في السيرفر: حدد الحجم، واسمح بأنواع محددة بعد فحص محتوى الملف مش الامتداد، وسمّي الملف باسم عشوائي، واحفظه في storage منفصل. الملفات الخاصة تتفتح بلينك مؤقت لصاحبها بس.",
+          },
+          {
+            image: "security-9",
+            title: "حدّث المكتبات القديمة",
+            why: "الثغرات القديمة معروفة ومنشورة، وفي أدوات بتدوّر عليها.",
+            how: "شوف الثغرات الأول، وحدّث، وبعدها جرّب الموقع. بلاش --force، ممكن يكسر حاجات.",
+            code: "npm audit\nnpm outdated\nnpm audit fix",
+            prompt:
+              "شغّل npm audit وnpm outdated، ورتبلي الثغرات حسب خطورتها على مشروعي أنا. حدّث الآمن الأول، وشغّل الـ build والـ tests بعد كل مجموعة. أي تحديث major استنى موافقتي، وماتستخدمش --force.",
+          },
+          {
+            image: "security-10",
+            title: "ضيف Security Headers",
+            why: "سطور بتقول للمتصفح يمنع حاجات خطر من الأول.",
+            how: "ابدأ بالأربعة دول. الـ CSP ممكن يوقف سكريبتات محتاجها، فجرّبه بوضع Report-Only الأول.",
+            code: "Content-Security-Policy-Report-Only: default-src 'self'\nStrict-Transport-Security: max-age=31536000\nX-Frame-Options: DENY\nX-Content-Type-Options: nosniff",
+            prompt:
+              "ضيف Security Headers لموقعي: HSTS وX-Content-Type-Options وX-Frame-Options وReferrer-Policy وCSP. ابني الـ CSP على الموارد اللي الموقع بيستخدمها فعلًا، وابدأ بـ Report-Only. قولي إيه اللي ممكن يتكسر قبل ما نفعّله.",
+          },
+        ],
+      },
+      {
+        type: "copy",
+        title: "رسالة واحدة تراجع العشرة",
+        body: "لو عايز تبدأ بنظرة سريعة على مشروعك كله.",
+        text: "راجع أمان المشروع ده من غير ما تعدّل أي حاجة. ابحث عن: مفاتيح سرية في كود المتصفح، جداول من غير RLS، مستخدم يقدر يشوف بيانات غيره، صلاحيات متراجعة في الواجهة بس، SQL Injection، XSS، دخول من غير rate limit، رفع ملفات من غير فحص، مكتبات فيها ثغرات، وSecurity Headers ناقصة.\nلكل مشكلة اكتب: الملف والسطر، الخطر الحقيقي، والحل. رتبهم من الأخطر للأقل، ولو مش متأكد من حاجة قول إنك مش متأكد.",
+      },
+      {
+        type: "note",
+        title: "خد بالك",
+        body: "جرّب الحاجات دي على موقعك إنت بس. والعشرة دول بداية كويسة، مش بديل عن مراجعة متخصص لو موقعك فيه مدفوعات أو بيانات حساسة.",
+      },
+    ],
+  },
+  {
+    slug: "notch",
+    opensAt: "2027-01-04T18:30:00+02:00",
+    keyword: "نوتش",
+    title: "Boring Notch: خلّي النوتش يشتغل",
+    lead: "برنامج مجاني ومفتوح المصدر للماك، بيحوّل النوتش لمشغّل مزيكا ورف ملفات ومواعيد.",
+    message:
+      "أهلًا! 👋\nده برنامج Boring Notch اللي في الفيديو، مجاني ومفتوح المصدر. هنا لينك التحميل وطريقة تشغيله لما الماك يحذّرك:\n{link}\n\nلو وقفت في أي خطوة ابعتلي.",
+    blocks: [
+      {
+        type: "links",
+        title: "التحميل",
+        items: [
+          {
+            name: "موقع Boring Notch الرسمي",
+            url: "https://theboring.name/",
+            note: "محتاج macOS 14 أو أحدث، وبيشتغل على Apple silicon وIntel.",
+          },
+          {
+            name: "الكود على GitHub",
+            url: "https://github.com/TheBoredTeam/boring.notch",
+            note: "مفتوح المصدر برخصة GPL-3.0. نزّله من هنا أو من موقعهم بس.",
+          },
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكل البرنامج والموقع",
+        items: [
+          {
+            file: "notch-app",
+            width: 1000,
+            height: 926,
+            alt: "رسم للنوتش وهو مفتوح وفيه غلاف أغنية وزراير التشغيل",
+            caption: "رسم توضيحي من الفيديو للنوتش وهو مشغّل مزيكا",
+          },
+          {
+            file: "notch-site",
+            width: 1280,
+            height: 800,
+            alt: "موقع Boring Notch على شكل شاشة ماك والنوتش فوق",
+            caption: "موقعهم الرسمي، معمول على شكل شاشة ماك",
+            url: "https://theboring.name/",
+          },
+        ],
+      },
+      {
+        type: "steps",
+        title: "التشغيل لما الماك يحذّرك",
+        items: [
+          "افتح ملف الـ dmg، واسحب Boring Notch لفولدر Applications.",
+          "افتح البرنامج. هيظهر تحذير، اقفله من غير ما تدوس Move to Bin.",
+          "افتح System Settings، وبعدها Privacy & Security، وانزل لآخر الصفحة.",
+          "دوس Open Anyway جنب اسم البرنامج، وأكّد.",
+        ],
+      },
+      {
+        type: "copy",
+        title: "Open Anyway مش ظاهرة أو مش شغّالة؟",
+        body: "ده الأمر اللي بينصح بيه صنّاع البرنامج. بيشيل تحذير التحميل من البرنامج ده بس. انسخه في Terminal بعد ما تنقل البرنامج لـ Applications.",
+        text: 'xattr -dr com.apple.quarantine "/Applications/Boring Notch.app"',
+        command: true,
+      },
+      {
+        type: "table",
+        title: "بيعمل إيه؟",
+        rows: [
+          ["قرّب الماوس من النوتش", "يفتح"],
+          ["المزيكا", "الغلاف، والتشغيل والإيقاف، والتقليب"],
+          ["الرف", "ارمي عليه ملف يستنّاك، أو ابعته AirDrop"],
+          ["المواعيد", "مواعيد يومك من الكالندر"],
+          ["الصوت والسطوع", "يظهروا من النوتش بدل شكل الماك العادي"],
+        ],
+      },
+      {
+        type: "note",
+        title: "ليه الماك بيحذّر منه؟",
+        body: "لأن صنّاعه مش مشتركين في برنامج مطوّرين Apple، فالماك مايعرفش يتأكد من مصدره. التحذير مش معناه إن فيه فيروس، ومش ضمان إنه آمن كمان. الكود مفتوح، والقرار ليك.",
+      },
+    ],
+  },
   {
     slug: "github",
     opensAt: "2026-12-24T18:30:00+02:00",

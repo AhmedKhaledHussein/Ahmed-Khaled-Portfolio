@@ -299,6 +299,7 @@
 
 .v-prompt {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 14px;
   margin-top: 16px;
@@ -355,8 +356,15 @@
   margin-bottom: 16px;
   border-radius: 16px;
 }
+.v-prompt pre {
+  width: 100%;
+  min-width: 0;
+}
 .v-fix pre {
   margin-top: 14px;
+}
+.v-prompt pre,
+.v-fix pre {
   padding: 18px 20px;
   overflow-x: auto;
   border-radius: 16px;
@@ -368,6 +376,7 @@
     Consolas,
     monospace;
 }
+.v-prompt code,
 .v-fix code {
   font: inherit;
 }

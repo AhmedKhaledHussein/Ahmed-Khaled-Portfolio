@@ -138,8 +138,12 @@ export function Block({ block }: { block: VideoBlock }) {
       ) : null}
       {block.type === "copy" ? (
         <div className="v-prompt">
-          <p>{block.text}</p>
-          <CopyButton text={block.text} label="انسخ الرسالة" strong />
+          {block.command ? <Code>{block.text}</Code> : <p>{block.text}</p>}
+          <CopyButton
+            text={block.text}
+            label={block.command ? "انسخ الأمر" : "انسخ الرسالة"}
+            strong
+          />
         </div>
       ) : null}
       {block.type === "fixes" ? (
@@ -156,7 +160,13 @@ export function Block({ block }: { block: VideoBlock }) {
                   <ChevronDown aria-hidden="true" />
                 </summary>
                 <div className="v-fix">
-                  <img src={videoShot(fix.image)} width={720} height={647} alt="" loading="lazy" />
+                  <img
+                    src={videoShot(fix.image)}
+                    width={720}
+                    height={fix.imageHeight ?? 647}
+                    alt=""
+                    loading="lazy"
+                  />
                   <p>{fix.how}</p>
                   <Code>{fix.code}</Code>
                   <div className="v-prompt">
