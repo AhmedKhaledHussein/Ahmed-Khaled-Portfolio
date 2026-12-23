@@ -45,15 +45,16 @@ function Replies() {
                 <h2>«{video.keyword}»</h2>
                 <p className="v-body">{video.title}</p>
                 <p className="v-message">{message}</p>
-                {isLive(video) ? (
-                  <div className="v-actions">
-                    <CopyButton text={message} label="انسخ الرسالة" strong />
-                    <CopyButton text={link} label="انسخ اللينك بس" />
+                <div className="v-actions">
+                  <CopyButton text={message} label="انسخ الرسالة" strong />
+                  <CopyButton text={link} label="انسخ اللينك بس" />
+                  {isLive(video) ? (
                     <Link className="v-link" to="/videos/$slug" params={{ slug: video.slug }}>
                       افتح الصفحة
                     </Link>
-                  </div>
-                ) : (
+                  ) : null}
+                </div>
+                {isLive(video) ? null : (
                   <p className="v-closed">
                     اللينك هيفتح لوحده {opening.format(new Date(video.opensAt))}، فماتبعتوش قبلها.
                   </p>
