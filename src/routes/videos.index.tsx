@@ -20,7 +20,10 @@ export const Route = createFileRoute("/videos/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: seoUrl("/videos") },
-      { property: "og:image", content: seoUrl("/images/og-preview.png") },
+      { property: "og:image", content: seoUrl("/images/videos-og.jpg") },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: seoUrl("/images/videos-og.jpg") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
