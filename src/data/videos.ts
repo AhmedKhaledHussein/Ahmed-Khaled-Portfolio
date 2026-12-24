@@ -58,7 +58,7 @@ export type VideoEntry = {
 export const videos: VideoEntry[] = [
   {
     slug: "reach",
-    opensAt: "2027-01-23T18:30:00+02:00",
+    opensAt: "2026-12-26T18:30:00+02:00",
     keyword: "لينك",
     title: "افتح لـ Claude باب الإنترنت",
     lead: "رسالة تثبيت Agent Reach و5 طلبات جاهزة، علشان Claude يقرا YouTube وGitHub وReddit بدل ما يقولك مش قادر أفتحه.",
