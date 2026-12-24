@@ -57,6 +57,144 @@ export type VideoEntry = {
 
 export const videos: VideoEntry[] = [
   {
+    slug: "reels",
+    opensAt: "2027-01-23T18:30:00+02:00",
+    keyword: "ريلز",
+    title: "ريلز موشن جرافيك ببلاش في 4 خطوات",
+    lead: "إعدادات Reels Studio كلها: الفولدرات، الأربع أدوات المجانية، ملف الستايل، والطلب الجاهز اللي بيطلّع الريل من صوتك.",
+    message:
+      "أهلًا 👋 دي إعدادات Reels Studio كلها، الفولدرات والأدوات والطلبات الجاهزة:\n{link}\n\nلو وقفت في أي خطوة، ابعتلي هنا.",
+    blocks: [
+      {
+        type: "steps",
+        title: "الخطوة 1: البرنامج والفولدرات",
+        items: [
+          "نزّل Google Antigravity من موقعه الرسمي وسجّل بحساب Google. الخطة المجانية ليها حد استخدام أسبوعي.",
+          "اعمل فولدر على الديسكتوب اسمه Reels Studio.",
+          "جوّاه تلات فولدرات: raw videos للفيديوهات الخام، style reference للمراجع، export للتصدير.",
+          "اسحب فولدر Reels Studio وافلته جوّه Antigravity علشان يفتحه.",
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكلها إيه",
+        items: [
+          {
+            file: "reels-site",
+            width: 1280,
+            height: 800,
+            alt: "الصفحة الرئيسية لموقع Google Antigravity وفيها زرار التحميل",
+            caption: "الموقع الرسمي، ومنه زرار Download",
+            url: "https://antigravity.google/",
+          },
+          {
+            file: "reels-app",
+            width: 1080,
+            height: 1300,
+            alt: "لوحة Agent وفيها الأربع أدوات اتنزّلت: HyperFrames وFFmpeg وWhisper وEdge TTS",
+            caption: "رسم توضيحي من الفيديو",
+          },
+        ],
+      },
+      {
+        type: "table",
+        title: "الخطوة 2: الأربع أدوات المجانية",
+        rows: [
+          ["HyperFrames", "بيحوّل HTML لفيديو، وده اللي بيعمل الحركة"],
+          ["FFmpeg", "القص والدمج والتصدير"],
+          ["Whisper", "بيطلّع الكابشن من الصوت بتوقيت كل كلمة"],
+          ["Edge TTS", "بيحوّل النص لصوت لو مش هتسجّل بصوتك"],
+        ],
+      },
+      {
+        type: "copy",
+        title: "طلب التثبيت",
+        body: "الصقه في خانة Agent جوّه Antigravity. هيطلب إذنك قبل كل أمر، اقرا الأمر ووافق.",
+        text: "Install these four free tools on this computer, one at a time, and tell me when each one works:\n1. HyperFrames skills: npx skills add heygen-com/hyperframes (it needs Node.js 22.19 or newer, install it first if it is missing)\n2. FFmpeg\n3. Whisper: pip install -U openai-whisper\n4. Edge TTS: pip install edge-tts\nAfter that, run each tool's version command to confirm it is installed.",
+      },
+      {
+        type: "steps",
+        title: "الخطوة 3: ملف الستايل والقاعدة",
+        items: [
+          "حط ريلين أو تلاتة عاجبينك في فولدر style reference.",
+          "ابعت طلب ملف الستايل اللي تحت، وهيكتبلك style-sheet.md.",
+          "افتح Customizations ثم Rules ودوس + Workspace.",
+          "الصق محتوى style-sheet.md في القاعدة واحفظ، علشان كل ريل جديد يمشي عليه.",
+        ],
+      },
+      {
+        type: "prompts",
+        title: "الطلبات الجاهزة",
+        body: "انسخ الطلب زي ما هو، وغيّر اللي بين القوسين.",
+        items: [
+          {
+            title: "ملف الستايل",
+            text: "Study the reels in the \"style reference\" folder frame by frame.\nWrite style-sheet.md in this folder covering: transitions and how many frames each one takes, how text and key words animate, the colour palette and fonts, the pacing in cuts per second, and where sound effects land.\nBe specific with numbers so another reel can follow it exactly.",
+          },
+          {
+            title: "الريل من صوتك",
+            text: "Make this reel. Follow the style rule.\nAudio: [اسم ملف الصوت] in \"raw videos\".\nTranscribe it with Whisper for word-level timing, build the animation in HyperFrames at 1080x1920 and 30 fps with captions synced to the words, then render the MP4 into the \"export\" folder.",
+          },
+          {
+            title: "من غير تسجيل صوت",
+            text: "Turn this script into a voice-over with Edge TTS and save it in \"raw videos\" as voice.mp3:\n[الصق السكريبت هنا]\nThen make the reel from it and follow the style rule.",
+          },
+          {
+            title: "تعديل بعد أول نسخة",
+            text: "Watch the exported reel against style-sheet.md and list what does not match.\nThen fix only this: [التعديل اللي عايزه]. Keep everything else as it is and render again into \"export\".",
+          },
+        ],
+      },
+      {
+        type: "note",
+        title: "قبل ما تنشر",
+        body: "المراجع علشان يتعلّم منها الإيقاع والحركة بس. ما تنسخش ريل حد بالنص، واستخدم صوتك ولوجوهاتك وألوانك. وأول نسخة غالبًا هتحتاج تعديل أو اتنين.",
+      },
+      {
+        type: "links",
+        title: "اللينكات الرسمية",
+        items: [
+          {
+            name: "Google Antigravity",
+            url: "https://antigravity.google/download",
+            note: "صفحة التحميل الرسمية.",
+          },
+          {
+            name: "HyperFrames على GitHub",
+            url: "https://github.com/heygen-com/hyperframes",
+            note: "مفتوح المصدر من HeyGen، برخصة Apache 2.0.",
+          },
+          {
+            name: "FFmpeg",
+            url: "https://ffmpeg.org/download.html",
+            note: "التحميل الرسمي لكل الأنظمة.",
+          },
+          {
+            name: "Whisper على GitHub",
+            url: "https://github.com/openai/whisper",
+            note: "مفتوح المصدر من OpenAI، وبيشتغل على جهازك.",
+          },
+          {
+            name: "Edge TTS على GitHub",
+            url: "https://github.com/rany2/edge-tts",
+            note: "مكتبة مجانية فيها أصوات عربي مصري.",
+          },
+        ],
+      },
+      {
+        type: "links",
+        title: "محتاج موقع أو تطبيق لشغلك؟",
+        items: [
+          {
+            name: "كلّمني على واتساب",
+            url: "https://wa.me/201043263308",
+            note: "ابعتلي فكرتك، ونشوف نبدأ منين.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "reach",
     opensAt: "2026-12-26T18:30:00+02:00",
     keyword: "لينك",
