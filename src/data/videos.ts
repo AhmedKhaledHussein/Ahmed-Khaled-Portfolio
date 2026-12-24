@@ -58,7 +58,7 @@ export type VideoEntry = {
 export const videos: VideoEntry[] = [
   {
     slug: "reels",
-    opensAt: "2027-01-23T18:30:00+02:00",
+    opensAt: "2026-12-27T18:30:00+02:00",
     keyword: "ريلز",
     title: "ريلز موشن جرافيك ببلاش في 4 خطوات",
     lead: "إعدادات Reels Studio كلها: الفولدرات، الأربع أدوات المجانية، ملف الستايل، والطلب الجاهز اللي بيطلّع الريل من صوتك.",
