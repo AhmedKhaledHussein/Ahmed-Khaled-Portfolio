@@ -47,12 +47,866 @@ export type VideoEntry = {
   lead: string;
   /** Link to the published video. Leave it out until the video is live. */
   watch?: string;
+  /** Set when the video promises a PDF. The file is public/files/videos/<slug>.pdf. */
+  pdf?: true;
   blocks: VideoBlock[];
   /** What to send. {link} becomes the address of the video's page. */
   message: string;
 };
 
 export const videos: VideoEntry[] = [
+  {
+    slug: "world",
+    opensAt: "2027-01-25T18:30:00+02:00",
+    keyword: "عالم",
+    title: "العالم كله على شاشة واحدة",
+    lead: "لينك World Monitor وشرح طبقات الخريطة بالعربي، وإزاي تتابع بلدك بس.",
+    pdf: true,
+    message:
+      "أهلًا! 👋\nده لينك الخريطة، ومعاه شرح الطبقات بالعربي وإزاي تتابع بلدك:\n{link}\n\nافتحها من الكمبيوتر، شكلها هناك أحلى بكتير.",
+    blocks: [
+      {
+        type: "links",
+        title: "افتح الموقع",
+        items: [
+          {
+            name: "World Monitor",
+            url: "https://www.worldmonitor.app/dashboard",
+            note: "مجاني ومن غير تسجيل. فيه خطة مدفوعة لمزايا زيادة مش هتحتاجها.",
+          },
+          {
+            name: "الكود على GitHub",
+            url: "https://github.com/koala73/worldmonitor",
+            note: "مفتوح المصدر برخصة AGPL-3.0.",
+          },
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكلها إيه",
+        items: [
+          {
+            file: "world-site",
+            width: 1280,
+            height: 800,
+            alt: "خريطة World Monitor ومعاها الأخبار والأسواق",
+            caption: "الموقع وهو شغّال",
+            url: "https://www.worldmonitor.app/dashboard",
+          },
+          {
+            file: "world-code",
+            width: 1280,
+            height: 800,
+            alt: "مشروع World Monitor على GitHub",
+            caption: "الكود على GitHub",
+            url: "https://github.com/koala73/worldmonitor",
+          },
+        ],
+      },
+      {
+        type: "steps",
+        title: "أول 3 دقايق",
+        items: [
+          "افتح الموقع من الكمبيوتر، وقرّب على المنطقة اللي تهمك.",
+          "من قايمة Layers، اقفل كل الطبقات وشغّل واحدة أو اتنين بس.",
+          "دوس على أي نقطة تشوف تفاصيلها ومصدرها ووقتها.",
+          "الواجهة فيها عربي، غيّر اللغة من الإعدادات.",
+        ],
+      },
+      {
+        type: "table",
+        title: "طبقات الأخبار والسياسة",
+        rows: [
+          ["Intel Hotspots", "مناطق عليها أخبار كتير دلوقتي"],
+          ["Conflict Zones", "مناطق النزاعات"],
+          ["Protests", "المظاهرات"],
+          ["Sanctions", "الدول اللي عليها عقوبات"],
+          ["Displacement Flows", "حركة النزوح"],
+          ["Country Instability", "مؤشر استقرار كل دولة"],
+        ],
+      },
+      {
+        type: "table",
+        title: "طبقات الحركة والتجارة",
+        rows: [
+          ["Aviation", "تأخير وتعطّل المطارات"],
+          ["Ship Traffic", "حركة السفن"],
+          ["Trade Routes", "ممرات التجارة البحرية"],
+          ["Chokepoints", "المضايق المهمة زي قناة السويس"],
+          ["Undersea Cables", "كابلات النت تحت البحر"],
+          ["Pipelines", "خطوط البترول والغاز"],
+        ],
+      },
+      {
+        type: "table",
+        title: "طبقات الطبيعة والتقنية",
+        rows: [
+          ["Natural Events", "الزلازل والأحداث الطبيعية"],
+          ["Fires", "الحرايق"],
+          ["Weather Alerts", "تحذيرات الطقس"],
+          ["Internet Disruptions", "انقطاع النت"],
+          ["Data Centers", "مراكز البيانات"],
+          ["Live Webcams", "كاميرات لايف من المدن"],
+        ],
+      },
+      {
+        type: "steps",
+        title: "تابع بلدك بس",
+        items: [
+          "دوس ⌘K على الماك أو Ctrl+K على ويندوز.",
+          "اكتب اسم بلدك بالإنجليزي، زي Egypt، واختارها.",
+          "شغّل الطبقات اللي تهمك، واحفظ لينك الصفحة في المفضلة. اللينك بيفتكر المكان والطبقات.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "تتأكد من الخبر إزاي؟",
+        items: [
+          "بص على وقت الخبر الأول. ممكن يكون قديم أو متأخر.",
+          "افتح المصدر الأصلي، مش الملخص. الملخصات معمولة بالذكاء الاصطناعي.",
+          "دوّر على نفس الخبر في مصدرين مالهمش علاقة ببعض.",
+          "نقطتين جنب بعض على الخريطة مش معناها إن واحدة سبّبت التانية.",
+        ],
+      },
+      {
+        type: "table",
+        title: "نسخ تانية من نفس الموقع",
+        rows: [
+          ["tech.worldmonitor.app", "للتقنية والذكاء الاصطناعي"],
+          ["finance.worldmonitor.app", "للأسواق والاقتصاد"],
+        ],
+      },
+      {
+        type: "note",
+        title: "مبرمج؟ اتعلّم منه",
+        body: "المشروع مكتوب بـ TypeScript. ابدأ من ملف src/config/map-layer-definitions.ts، فيه تعريف كل طبقة، وشوف إزاي الخريطة بتتبني من الليستة دي. وراجع الرخصة قبل ما تستخدم الكود في مشروع تجاري.",
+      },
+      {
+        type: "links",
+        title: "محتاج موقع أو تطبيق لشغلك؟",
+        items: [
+          {
+            name: "كلّمني على واتساب",
+            url: "https://wa.me/201043263308",
+            note: "ابعتلي فكرتك، ونشوف نبدأ منين.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "apple",
+    opensAt: "2027-01-23T18:30:00+02:00",
+    keyword: "آبل",
+    title: "10 حركات بين الآيفون والماك",
+    lead: "كل حركة وإزاي تشغّلها، وكلها موجودة في الجهازين من غير أي برنامج.",
+    pdf: true,
+    message:
+      "أهلًا! 👋\nدي العشر حركات بين الآيفون والماك، وكل واحدة بطريقة تشغيلها:\n{link}\n\nابدأ بـ iPhone Mirroring، هي أكتر واحدة هتستخدمها.",
+    blocks: [
+      {
+        type: "steps",
+        title: "الشرط الأول",
+        items: [
+          "نفس حساب Apple على الجهازين، ومفعّل عليه التحقق بخطوتين.",
+          "الواي فاي والبلوتوث شغّالين على الاتنين، والجهازين قريبين من بعض.",
+          "Handoff مفتوح. ماك: System Settings \u200f←\u200f General \u200f←\u200f AirDrop & Continuity. آيفون: Settings \u200f←\u200f General \u200f←\u200f AirPlay & Continuity.",
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكلها إيه",
+        items: [
+          {
+            file: "apple-site",
+            width: 1280,
+            height: 800,
+            alt: "صفحة iPhone Mirroring على موقع Apple",
+            caption: "صفحة iPhone Mirroring",
+            url: "https://support.apple.com/en-us/120421",
+          },
+          {
+            file: "apple-app",
+            width: 1080,
+            height: 1160,
+            alt: "شاشة الآيفون ظاهرة على الماك",
+            caption: "رسم توضيحي من الفيديو",
+          },
+        ],
+      },
+      {
+        type: "steps",
+        title: "1. iPhone Mirroring: الآيفون على شاشة الماك",
+        items: [
+          "محتاج macOS 15 وiOS 18 أو أحدث، وماك بمعالج Apple أو شريحة T2. مش متاحة في الاتحاد الأوروبي.",
+          "اقفل الآيفون وسيبه جنبك، وافتح iPhone Mirroring من الـ Dock.",
+          "أكّد بباسورد الآيفون أول مرة. الكاميرا والمايك مابيشتغلوش من خلالها.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "2. انسخ هنا والزق هناك",
+        items: [
+          "انسخ أي نص أو صورة على جهاز، والزق على التاني زي العادي.",
+          "الزق بسرعة، اللي نسخته بيفضل فترة قصيرة بس.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "3. الآيفون كاميرا للماك",
+        items: [
+          "محتاج iPhone XR أو أحدث، وiOS 16 وmacOS 13 أو أحدث.",
+          "ثبّت الآيفون مقفول، والكاميرا اللي ورا ناحيتك.",
+          "من FaceTime أو برنامج الاجتماع، اختار الآيفون من قايمة الكاميرا.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "4. صوّر ورقة تنزل PDF",
+        items: [
+          "على الماك: كليك يمين في Finder أو Notes، واختار Import أو Insert from iPhone، وبعدين Scan Documents.",
+          "صوّر الورقة بالآيفون، ودوس Keep Scan وبعدين Save.",
+          "الـ PDF هينزل على الماك في نفس المكان.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "5. ارسم على الآيفون يظهر في الماك",
+        items: [
+          "في Notes أو Pages أو Mail: كليك يمين \u200f←\u200f Insert from iPhone \u200f←\u200f Add Sketch.",
+          "ارسم بصباعك ودوس Done، والرسمة تنزل في المستند.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "6. كمّل من مكان ما وقفت (Handoff)",
+        items: [
+          "افتح صفحة في Safari أو إيميل على الآيفون.",
+          "على الماك، دوس على الأيقونة اللي بتظهر في الـ Dock وعليها علامة الآيفون.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "7. رد على مكالماتك من الماك",
+        items: [
+          "آيفون: Settings \u200f←\u200f Apps \u200f←\u200f Phone \u200f←\u200f Calls on Other Devices، وشغّل الماك.",
+          "ماك: FaceTime \u200f←\u200f Settings، وعلّم على Calls from iPhone.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "8. رسايل الـ SMS على الماك",
+        items: [
+          "آيفون: Settings \u200f←\u200f Apps \u200f←\u200f Messages \u200f←\u200f Text Message Forwarding.",
+          "شغّل الماك من الليستة، وأكواد التفعيل هتوصلك على الماك كمان.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "9. نت الموبايل من غير باسورد",
+        items: [
+          "على الماك: أيقونة الواي فاي فوق، واختار اسم الآيفون.",
+          "مش هيطلب باسورد. بس خد بالك من باقتك.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "10. إشعارات الآيفون على الماك",
+        items: [
+          "شغّل iPhone Mirroring مرة، والإشعارات هتبدأ توصل.",
+          "للتحكم: System Settings \u200f←\u200f Notifications \u200f←\u200f Allow notifications from iPhone، واختار البرامج اللي عايزها بس.",
+        ],
+      },
+      {
+        type: "note",
+        title: "حاجة مش شغّالة؟",
+        body: "اتأكد إن الحساب نفسه على الجهازين، واقفل البلوتوث والواي فاي وافتحهم، وبعدين أعد تشغيل الاتنين. ولو الماك بيشارك النت، Mirroring مش هتشتغل. أسماء القوايم ممكن تفرق شوية حسب نسختك.",
+      },
+      {
+        type: "links",
+        title: "صفحات Apple الرسمية",
+        items: [
+          {
+            name: "iPhone Mirroring",
+            url: "https://support.apple.com/en-us/120421",
+            note: "التشغيل والشروط.",
+          },
+          {
+            name: "الكاميرا",
+            url: "https://support.apple.com/en-us/102546",
+            note: "الآيفون ككاميرا للماك.",
+          },
+          {
+            name: "تصوير المستندات",
+            url: "https://support.apple.com/en-us/102332",
+            note: "البرامج اللي بتدعمها.",
+          },
+          {
+            name: "شروط كل المزايا",
+            url: "https://support.apple.com/en-us/108046",
+            note: "أنهي جهاز وأنهي نسخة.",
+          },
+        ],
+      },
+      {
+        type: "links",
+        title: "محتاج موقع أو تطبيق لشغلك؟",
+        items: [
+          {
+            name: "كلّمني على واتساب",
+            url: "https://wa.me/201043263308",
+            note: "ابعتلي فكرتك، ونشوف نبدأ منين.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wifi",
+    opensAt: "2027-01-21T18:30:00+02:00",
+    keyword: "واي فاي",
+    title: "هات باسورد الواي فاي من اللابتوب",
+    lead: "على ماك وويندوز، وبعدها تعرف مين داخل على شبكتك وتقفلها صح.",
+    pdf: true,
+    message:
+      "أهلًا! 👋\nده أمر ويندوز وخطوات الماك، ومعاهم إزاي تعرف مين داخل على شبكتك وتقفلها:\n{link}\n\nالطريقة لشبكتك إنت، أو شبكة صاحبها موافق.",
+    blocks: [
+      {
+        type: "steps",
+        title: "على الماك",
+        items: [
+          "افتح System Settings \u200f←\u200f Wi-Fi.",
+          "الشبكة اللي إنت عليها: دوس على التلات نقط اللي جنبها، وبعدين Copy Password.",
+          "شبكة قديمة: انزل تحت ودوس Advanced، وجنب اسم الشبكة دوس على التلات نقط، وبعدين Copy Password.",
+          "أكّد ببصمتك أو بباسورد الماك، والصقه في أي مكان.",
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكلها إيه",
+        items: [
+          {
+            file: "wifi-site",
+            width: 1280,
+            height: 800,
+            alt: "صفحة Apple لإعدادات الراوتر",
+            caption: "إعدادات الراوتر من Apple",
+            url: "https://support.apple.com/en-us/102766",
+          },
+          {
+            file: "wifi-app",
+            width: 1080,
+            height: 1100,
+            alt: "اختيار Copy Password على الماك",
+            caption: "على الماك",
+          },
+          {
+            file: "wifi-cmd",
+            width: 1080,
+            height: 1100,
+            alt: "أمر netsh في Command Prompt",
+            caption: "على ويندوز",
+          },
+        ],
+      },
+      {
+        type: "copy",
+        title: "على ويندوز: أمر واحد",
+        body: "افتح Command Prompt، وغيّر Home لاسم شبكتك. الباسورد هيبقى قدام Key Content.",
+        text: 'netsh wlan show profile name="Home" key=clear',
+        command: true,
+      },
+      {
+        type: "copy",
+        title: "مش فاكر اسم الشبكة؟",
+        body: "الأمر ده بيطلّع كل الشبكات المحفوظة على الجهاز.",
+        text: "netsh wlan show profiles",
+        command: true,
+      },
+      {
+        type: "steps",
+        title: "ويندوز 11 من غير أوامر",
+        items: [
+          "Settings \u200f←\u200f Network & internet \u200f←\u200f Wi-Fi \u200f←\u200f Manage known networks.",
+          "اختار الشبكة، ودوس Show أو View جنب الباسورد. الاسم بيختلف حسب نسخة ويندوز.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "مين داخل على الشبكة؟",
+        items: [
+          "افتح صفحة الراوتر من المتصفح. العنوان غالبًا 192.168.1.1 أو 192.168.0.1، ومكتوب على الاستيكر اللي تحت الراوتر.",
+          "ادخل بحساب الراوتر، وده غير باسورد الواي فاي. هتلاقيه على نفس الاستيكر لو ماغيّرتوش.",
+          "دوّر على قايمة اسمها Connected Devices أو DHCP Clients أو Device List.",
+          "عدّ أجهزة البيت. لو اسم مش واضح، اقفل الواي فاي من جهازك وشوف مين اختفى.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "اقفل شبكتك صح",
+        items: [
+          "غيّر باسورد الواي فاي، وكل الأجهزة هتخرج وتدخل من جديد.",
+          "اختار WPA3 Personal. لو جهاز قديم مابيدخلش، اختار WPA2/WPA3، أو WPA2 (AES).",
+          "اقفل WPS. بيسهّل الدخول من غير باسورد.",
+          "غيّر باسورد صفحة الراوتر نفسها، وحدّث الـ Firmware لو فيه تحديث.",
+        ],
+      },
+      {
+        type: "table",
+        title: "لو حاجة مامشيتش",
+        rows: [
+          ["Profile is not found", "الاسم مش مطابق. انسخه زي ما هو من أمر show profiles."],
+          ["Key Content مش ظاهرة", "افتح Command Prompt بـ Run as administrator، وجرّب تاني."],
+          ["صفحة الراوتر مش بتفتح", "اتأكد إنك على الواي فاي، وشوف العنوان الصح على الاستيكر."],
+        ],
+      },
+      {
+        type: "note",
+        title: "لشبكتك إنت بس",
+        body: "الطرق دي بتطلّع باسورد محفوظ على جهازك إنت. ماتستخدمهاش على جهاز حد من غير إذنه، ومافيهاش أي طريقة تدخل بيها على شبكة الجيران.",
+      },
+      {
+        type: "links",
+        title: "المصادر",
+        items: [
+          {
+            name: "إعدادات الراوتر من Apple",
+            url: "https://support.apple.com/en-us/102766",
+            note: "أنهي حماية تختار وليه.",
+          },
+          {
+            name: "خطوات CISA لتأمين الواي فاي",
+            url: "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5",
+            note: "WPA3 وقفل الـ WPS.",
+          },
+        ],
+      },
+      {
+        type: "links",
+        title: "محتاج موقع أو تطبيق لشغلك؟",
+        items: [
+          {
+            name: "كلّمني على واتساب",
+            url: "https://wa.me/201043263308",
+            note: "ابعتلي فكرتك، ونشوف نبدأ منين.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "server",
+    opensAt: "2027-01-18T18:30:00+02:00",
+    keyword: "سيرفر",
+    title: "حوّل موبايلك القديم لسيرفر",
+    lead: "كل الأوامر بالترتيب، من تنزيل Termux لحد لينك مؤقت تفتحه من بره البيت.",
+    pdf: true,
+    message:
+      "أهلًا! 👋\nدي كل الأوامر اللي تحوّل موبايلك القديم لسيرفر، جاهزة للنسخ:\n{link}\n\nافتح الصفحة من الموبايل القديم نفسه، عشان تنسخ وتلصق على طول.",
+    blocks: [
+      {
+        type: "links",
+        title: "نزّل Termux",
+        items: [
+          {
+            name: "Termux من F-Droid",
+            url: "https://f-droid.org/en/packages/com.termux/",
+            note: "النسخة المستقرة. محتاج أندرويد 7 أو أحدث.",
+          },
+          {
+            name: "الكود على GitHub",
+            url: "https://github.com/termux/termux-app",
+            note: "مفتوح المصدر، وفيه شرح الفرق بين النسخ.",
+          },
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكلها إيه",
+        items: [
+          {
+            file: "server-site",
+            width: 1280,
+            height: 800,
+            alt: "صفحة Termux على F-Droid",
+            caption: "صفحة Termux على F-Droid",
+            url: "https://f-droid.org/en/packages/com.termux/",
+          },
+          {
+            file: "server-app",
+            width: 1080,
+            height: 1050,
+            alt: "التلات أوامر جوّه Termux",
+            caption: "التلات أوامر جوّه Termux",
+          },
+        ],
+      },
+      {
+        type: "copy",
+        title: "1. حدّث البرنامج",
+        body: "لو سألك في النص عن أي حاجة، دوس Enter وسيب الاختيار الأساسي.",
+        text: "pkg update -y",
+        command: true,
+      },
+      {
+        type: "copy",
+        title: "2. نزّل Python",
+        body: "ده اللي هيشغّل السيرفر.",
+        text: "pkg install python -y",
+        command: true,
+      },
+      {
+        type: "copy",
+        title: "3. اعمل أول صفحة",
+        body: "فولدر جديد وجوّاه صفحة تجربة. غيّر الكلام براحتك.",
+        text: 'mkdir -p ~/site && cd ~/site\necho "<h1>Hello from my old phone</h1>" > index.html',
+        command: true,
+      },
+      {
+        type: "copy",
+        title: "4. شغّل السيرفر",
+        body: "خليك جوّه فولدر site. عشان توقّفه: Ctrl وبعدين C.",
+        text: "cd ~/site && python -m http.server 8080",
+        command: true,
+      },
+      {
+        type: "steps",
+        title: "افتحه من أي جهاز في البيت",
+        items: [
+          "من الموبايل القديم: إعدادات الواي فاي، ودوس على اسم الشبكة، وانسخ الـ IP address.",
+          "من أي جهاز على نفس الواي فاي، افتح العنوان ده وحط الـ IP بتاعك مكان اللي فيه: http://192.168.1.7:8080",
+          "لازم الجهازين يبقوا على نفس الشبكة، مش واحد فيهم على الداتا.",
+        ],
+      },
+      {
+        type: "copy",
+        title: "5. حط موقعك إنت",
+        body: "اسمح بالوصول للملفات، وبعدين انسخ فولدر موقعك من Downloads. غيّر my-site لاسم فولدرك.",
+        text: "termux-setup-storage\ncp -r ~/storage/downloads/my-site/. ~/site/",
+        command: true,
+      },
+      {
+        type: "copy",
+        title: "6. لينك من بره البيت",
+        body: "سيب السيرفر شغّال، واسحب من شمال الشاشة ودوس New session، وشغّل الأمرين. هيظهرلك لينك آخره trycloudflare.com",
+        text: "pkg install cloudflared -y\ncloudflared tunnel --url http://localhost:8080",
+        command: true,
+      },
+      {
+        type: "copy",
+        title: "7. خليه مايوقفش لوحده",
+        body: "بيمنع المعالج ينام والشاشة مقفولة.",
+        text: "termux-wake-lock",
+        command: true,
+      },
+      {
+        type: "table",
+        title: "حل المشاكل",
+        rows: [
+          [
+            "Process completed (signal 9)",
+            "أندرويد 12 وأحدث بيقفل البرامج في الخلفية. وقّف توفير البطارية لـ Termux وسيبه مفتوح.",
+          ],
+          ["Address already in use", "السيرفر شغّال في جلسة تانية. اقفلها، أو غيّر 8080 لـ 8081."],
+          [
+            "الصفحة مش بتفتح",
+            "راجع الـ IP، وإن الجهازين على نفس الواي فاي، وإنك كاتب http مش https.",
+          ],
+          ["لينك Cloudflare وقف", "اللينك بيتغيّر كل مرة تشغّل فيها الأمر. هات الجديد."],
+        ],
+      },
+      {
+        type: "note",
+        title: "خد بالك",
+        body: "أي حد معاه لينك Cloudflare يقدر يفتح موقعك، والسيرفر ده للتجربة مش لموقع عميل. ماتحطّش عليه بيانات مهمة، وماتسيبوش على الشاحن في مكان سخن. ولو البطارية منفوخة، ماتستخدموش خالص.",
+      },
+      {
+        type: "links",
+        title: "المصادر",
+        items: [
+          {
+            name: "Cloudflare Quick Tunnels",
+            url: "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/",
+            note: "من غير حساب، وللتجربة بس. الحد 200 طلب في نفس اللحظة.",
+          },
+          {
+            name: "Python http.server",
+            url: "https://docs.python.org/3/library/http.server.html",
+            note: "كل اختيارات الأمر.",
+          },
+        ],
+      },
+      {
+        type: "links",
+        title: "محتاج موقع أو تطبيق لشغلك؟",
+        items: [
+          {
+            name: "كلّمني على واتساب",
+            url: "https://wa.me/201043263308",
+            note: "ابعتلي فكرتك، ونشوف نبدأ منين.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "whatsapp",
+    opensAt: "2027-01-16T18:30:00+02:00",
+    keyword: "واتساب",
+    title: "5 إعدادات تقفل واتسابك صح",
+    lead: "مكان كل إعداد خطوة بخطوة على أندرويد وآيفون. الخمسة مش هياخدوا منك 5 دقايق.",
+    pdf: true,
+    message:
+      "أهلًا! 👋\nدي الخمس إعدادات اللي في الفيديو، ومكان كل واحد خطوة بخطوة:\n{link}\n\nابدأ بالأجهزة المرتبطة، ولو لقيت جهاز مش بتاعك اخرج منه فورًا.",
+    blocks: [
+      {
+        type: "note",
+        title: "تفتح الإعدادات منين؟",
+        body: "على أندرويد: التلات نقط اللي فوق، وبعدين Settings. على آيفون: Settings من تحت. الأسماء هنا بالإنجليزي، ولو واتسابك عربي هتلاقي نفس الترتيب بالظبط.",
+      },
+      {
+        type: "shots",
+        title: "شكلها إيه",
+        items: [
+          {
+            file: "whatsapp-site",
+            width: 1280,
+            height: 800,
+            alt: "صفحة التحقق بخطوتين في مركز مساعدة واتساب",
+            caption: "مركز مساعدة واتساب",
+            url: "https://faq.whatsapp.com/1920866721452534",
+          },
+          {
+            file: "whatsapp-app",
+            width: 1080,
+            height: 1180,
+            alt: "شاشة الأجهزة المرتبطة وعليها جهاز غريب",
+            caption: "رسم توضيحي من الفيديو",
+          },
+        ],
+      },
+      {
+        type: "steps",
+        title: "1. الأجهزة المرتبطة (Linked Devices)",
+        items: [
+          "أندرويد: التلات نقط \u200f←\u200f Linked Devices. آيفون: Settings \u200f←\u200f Linked Devices.",
+          "بص على كل جهاز في الليستة. لو واحد مش بتاعك، دوس عليه وبعدين Log Out.",
+          "كررها لكل جهاز مش عارفه، وبعدها كمّل على الإعداد التاني على طول.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "2. التحقق بخطوتين (Two-step verification)",
+        items: [
+          "Settings \u200f←\u200f Account \u200f←\u200f Two-step verification، وشغّله.",
+          "اكتب باسورد 8 حروف على الأقل، فيه حرف ورقم. ده بدل الـ 6 أرقام بتوع زمان.",
+          "ضيف إيميلك وأكّده بالكود اللي هيوصلك. ده اللي هينقذك لو نسيت الباسورد.",
+          "لو عندك PIN قديم: Settings \u200f←\u200f Account \u200f←\u200f Password \u200f←\u200f Create password.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "3. الدخول ببصمتك (Passkeys)",
+        items: [
+          "Settings \u200f←\u200f Account \u200f←\u200f Passkeys، وبعدين اعمل واحد جديد.",
+          "أكّد ببصمتك أو بوشّك أو برقم قفل الموبايل.",
+          "بعد كده تقدر تأكد إنك صاحب الحساب من غير ما تستنى رسالة.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "4. المكالمات الغريبة (Silence unknown callers)",
+        items: [
+          "Settings \u200f←\u200f Privacy \u200f←\u200f Calls.",
+          "شغّل Silence unknown callers.",
+          "الموبايل مش هيرن، بس هتلاقي المكالمة في تاب Calls لو احتجت ترجعلها.",
+        ],
+      },
+      {
+        type: "steps",
+        title: "5. مين يضيفك لجروبات (Groups)",
+        items: [
+          "Settings \u200f←\u200f Privacy \u200f←\u200f Groups.",
+          "اختار My Contacts بدل Everyone.",
+          "عايز تمنع حد معيّن من جهات اتصالك؟ اختار My Contacts Except وحدده.",
+          "اللي مش عندك لسه يقدر يبعتلك لينك دعوة، والقرار ليك.",
+        ],
+      },
+      {
+        type: "note",
+        title: "كود التفعيل",
+        body: "محدش في الدنيا محتاج الكود اللي بيوصلك: لا صاحبك، ولا واتساب، ولا شركة شحن. لو حد طلبه منك، غالبًا حساب صاحبك نفسه متسروق. كلّمه مكالمة عادية واتأكد.",
+      },
+      {
+        type: "steps",
+        title: "لو حسابك اتسرق خلاص",
+        items: [
+          "سجّل دخول برقمك من موبايلك واكتب الكود اللي هيوصلك، وده بيخرّج الجهاز التاني.",
+          "لو طلب كود التحقق بخطوتين وإنت ماعملتوش، يبقى الحرامي شغّله. استنى 7 أيام وجرّب تاني، وهو برضه خرج من الحساب أول ما كتبت كود الـ SMS.",
+          "تغيير الباسورد لوحده مش بيخرّجه. لازم تسجّل الرقم من جديد بالكود.",
+          "بلّغ أهلك وصحابك بأي طريقة تانية إن أي حد بيطلب فلوس من رقمك مش إنت.",
+        ],
+      },
+      {
+        type: "links",
+        title: "صفحات واتساب الرسمية",
+        items: [
+          {
+            name: "الأجهزة المرتبطة",
+            url: "https://faq.whatsapp.com/1428782138011916",
+            note: "إزاي تراجعها وتخرج من جهاز.",
+          },
+          {
+            name: "التحقق بخطوتين",
+            url: "https://faq.whatsapp.com/1920866721452534",
+            note: "التشغيل وإضافة الإيميل.",
+          },
+          {
+            name: "كتم المكالمات الغريبة",
+            url: "https://faq.whatsapp.com/1238612517047244",
+            note: "تشغيله وإزاي تشوف المكالمات.",
+          },
+          {
+            name: "إعدادات الجروبات",
+            url: "https://faq.whatsapp.com/1131457590844955",
+            note: "كل اختيار بيعمل إيه.",
+          },
+          {
+            name: "استرجاع حساب مسروق",
+            url: "https://faq.whatsapp.com/1131652977717250",
+            note: "الخطوات الرسمية بالترتيب.",
+          },
+        ],
+      },
+      {
+        type: "links",
+        title: "محتاج موقع أو تطبيق لشغلك؟",
+        items: [
+          {
+            name: "كلّمني على واتساب",
+            url: "https://wa.me/201043263308",
+            note: "ابعتلي فكرتك، ونشوف نبدأ منين.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "human",
+    opensAt: "2027-01-14T18:30:00+02:00",
+    keyword: "إنسان",
+    title: "خلّي Claude يكتب بأسلوبك إنت",
+    lead: "أربع رسايل جاهزة تعلّم Claude أسلوبك مرة واحدة، وبعدها أي كابشن أو إيميل يطلع شبهك.",
+    pdf: true,
+    message:
+      "أهلًا! 👋\nده الملف كامل بالرسايل الجاهزة اللي تخلّي Claude يكتب بأسلوبك إنت:\n{link}\n\nابدأ بالرسالة الأولى، وجهّز 5 بوستات كاتبهم بإيدك.",
+    blocks: [
+      {
+        type: "steps",
+        title: "قبل ما تبدأ",
+        items: [
+          "افتح Claude من claude.ai أو من التطبيق. الـ Skills شغّالة على الخطة المجانية كمان.",
+          "من Settings \u200f←\u200f Capabilities فعّل Code execution and file creation.",
+          "جهّز 5 بوستات أو رسايل إنت كاتبهم بنفسك. كل ما كانوا طبيعيين، النتيجة أحسن.",
+        ],
+      },
+      {
+        type: "shots",
+        title: "شكلها إيه",
+        items: [
+          {
+            file: "human-site",
+            width: 1280,
+            height: 800,
+            alt: "صفحة Signs of AI writing على ويكيبيديا",
+            caption: "صفحة العلامات على ويكيبيديا",
+            url: "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          },
+          {
+            file: "human-claude",
+            width: 1280,
+            height: 800,
+            alt: "صفحة Skills على موقع Claude",
+            caption: "موقع Claude Skills",
+            url: "https://claude.com/skills",
+          },
+          {
+            file: "human-app",
+            width: 1080,
+            height: 800,
+            alt: "ملف SKILL.md باسم my-voice",
+            caption: "شكل الـ Skill بعد ما تجهز",
+          },
+        ],
+      },
+      {
+        type: "copy",
+        title: "الرسالة الأولى: طلّع العلامات",
+        body: "ابعتها في شات جديد. لو Claude ماقدرش يفتح الصفحة، انسخ كلام الصفحة والصقه بعد الرسالة.",
+        text: "افتح صفحة ويكيبيديا دي واقراها كلها:\nhttps://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing\n\nطلّعلي العلامات اللي بتخلّي الكلام باين إنه مكتوب بالذكاء الاصطناعي. لكل علامة: اسمها، ومثال قصير بالعربي المصري، وإزاي أقولها بشكل طبيعي.\nركّز على اللي بيظهر في البوستات والإيميلات، وسيب اللي يخص ويكيبيديا نفسها.",
+      },
+      {
+        type: "copy",
+        title: "الرسالة التانية: وريه كلامك",
+        body: "في نفس الشات. حط بوستاتك مكان الأقواس.",
+        text: "دي 5 حاجات أنا كاتبها بإيدي:\n\n1) [الصق هنا]\n2) [الصق هنا]\n3) [الصق هنا]\n4) [الصق هنا]\n5) [الصق هنا]\n\nحلّل أسلوبي: طول الجمل، الكلمات اللي بكررها، ببدأ وبختم إزاي، بهزر ولا جد، وبستخدم إيموجي قد إيه.\nاكتبه في نقط قصيرة، وماتجاملنيش. لو حاجة مش واضحة من العينات، اسألني.",
+      },
+      {
+        type: "copy",
+        title: "الرسالة التالتة: حوّله لـ Skill",
+        body: "في نفس الشات برضه.",
+        text: "اعمل Skill اسمها my-voice من كل اللي فوق.\n\nتشتغل كل ما أطلب منك تكتب أو تعدّل كابشن أو بوست أو إيميل أو رسالة.\nجوّاها:\n- أسلوبي زي ما حلّلته، ومعاه جملتين من عيناتي كمثال.\n- ليستة العلامات اللي تبعد عنها.\n- قاعدة: ماتألّفش أرقام ولا قصص عني. لو ناقصك معلومة، اسألني.\n- قبل ما ترد، راجع النص على الليستة وصلّح اللي فاضل.\n\nجهّزهالي ملف ZIP، جوّاه فولدر اسمه my-voice وفيه ملف الـ Skill، عشان أرفعه.",
+      },
+      {
+        type: "steps",
+        title: "ارفع الـ Skill",
+        items: [
+          "نزّل ملف الـ ZIP اللي Claude جهّزه.",
+          "افتح claude.ai/customize/skills، ودوس + وبعدين Create skill وبعدين Upload a skill.",
+          "لو القايمة عندك فيها Plugins بدل Customize، ادخل Plugins \u200f←\u200f Add \u200f←\u200f Upload plugin وارفع نفس الملف.",
+          "اتأكد إن الزرار اللي جنب my-voice مفتوح.",
+        ],
+      },
+      {
+        type: "copy",
+        title: "الرسالة الرابعة: جرّبها",
+        body: "ابعتها في شات جديد، عشان تتأكد إنها بتشتغل لوحدها.",
+        text: "اكتبلي كابشن إنستجرام عن [الموضوع]. اسألني الأول عن أي تفصيلة ناقصة، وبعدين اكتب.",
+      },
+      {
+        type: "note",
+        title: "راجع بنفسك قبل ما تنشر",
+        body: "صفحة ويكيبيديا بتجمع علامات، مش دليل قاطع إن الكلام مكتوب بالذكاء الاصطناعي. فالهدف إن كلامك يبقى شبهك، مش إنك تعدّي من برامج الكشف. ولو جملة مش شبهك، قول لـ Claude يعدّل الـ Skill.",
+      },
+      {
+        type: "links",
+        title: "المصادر",
+        items: [
+          {
+            name: "Signs of AI writing",
+            url: "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+            note: "صفحة ويكيبيديا اللي في الفيديو، بالإنجليزي.",
+          },
+          {
+            name: "شرح الـ Skills من Claude",
+            url: "https://support.claude.com/en/articles/12512180-using-skills-in-claude",
+            note: "الطريقة الرسمية للتفعيل والرفع.",
+          },
+        ],
+      },
+      {
+        type: "links",
+        title: "محتاج موقع أو تطبيق لشغلك؟",
+        items: [
+          {
+            name: "كلّمني على واتساب",
+            url: "https://wa.me/201043263308",
+            note: "ابعتلي فكرتك، ونشوف نبدأ منين.",
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "reactbits",
     opensAt: "2027-01-12T18:30:00+02:00",
@@ -904,6 +1758,7 @@ export const isLive = (video: VideoEntry) =>
 export const findVideo = (slug: string) =>
   videos.find((video) => video.slug === slug && isLive(video));
 export const videoPath = (slug: string) => `/videos/${slug}`;
+export const videoPdf = (slug: string) => `/files/videos/${slug}.pdf`;
 export const videoCover = (slug: string) => `/images/videos/${slug}.webp`;
 export const videoShot = (file: string) => `/images/videos/${file}.webp`;
 export const videoPreview = (slug: string) => `/images/videos/${slug}-og.jpg`;

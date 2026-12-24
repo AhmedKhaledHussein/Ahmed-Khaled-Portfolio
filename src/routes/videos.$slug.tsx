@@ -1,8 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Download } from "lucide-react";
 import { Block } from "@/components/videos/blocks";
 import { VideosShell } from "@/components/videos/shell";
 import { seoUrl } from "@/config/seo";
-import { findVideo, videoCover, videoPath, videoPreview } from "@/data/videos";
+import { findVideo, videoCover, videoPath, videoPdf, videoPreview } from "@/data/videos";
 import videosCss from "@/videos.css?url";
 
 export const Route = createFileRoute("/videos/$slug")({
@@ -42,6 +43,16 @@ function VideoPage() {
         <div className="v-head">
           <h1>{video.title}</h1>
           <p>{video.lead}</p>
+          {video.pdf ? (
+            <a
+              className="v-button v-pdf"
+              href={videoPdf(video.slug)}
+              download={`ahmed-khaled-${video.slug}.pdf`}
+            >
+              <Download aria-hidden="true" />
+              نزّل الـ PDF
+            </a>
+          ) : null}
           {video.watch ? (
             <a className="v-link" href={video.watch} target="_blank" rel="noreferrer">
               شوف الفيديو

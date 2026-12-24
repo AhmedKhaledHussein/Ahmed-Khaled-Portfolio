@@ -54,6 +54,14 @@
   color: var(--ink-2);
 }
 
+.v-pdf {
+  margin-top: 24px;
+}
+.v-pdf svg {
+  width: 19px;
+  height: 19px;
+}
+
 /* ---------- all videos ---------- */
 .v-grid {
   display: grid;
