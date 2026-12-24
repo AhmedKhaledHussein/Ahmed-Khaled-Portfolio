@@ -57,7 +57,7 @@ export type VideoEntry = {
 export const videos: VideoEntry[] = [
   {
     slug: "world",
-    opensAt: "2027-01-25T18:30:00+02:00",
+    opensAt: "2027-01-06T18:30:00+02:00",
     keyword: "عالم",
     title: "العالم كله على شاشة واحدة",
     lead: "لينك World Monitor وشرح طبقات الخريطة بالعربي، وإزاي تتابع بلدك بس.",
@@ -196,7 +196,7 @@ export const videos: VideoEntry[] = [
   },
   {
     slug: "apple",
-    opensAt: "2027-01-23T18:30:00+02:00",
+    opensAt: "2027-01-20T18:30:00+02:00",
     keyword: "آبل",
     title: "10 حركات بين الآيفون والماك",
     lead: "كل حركة وإزاي تشغّلها، وكلها موجودة في الجهازين من غير أي برنامج.",
