@@ -14,6 +14,7 @@ export type VideoBlock =
   | { type: "github"; title: string; body: string }
   | { type: "copy"; title: string; body: string; text: string; command?: true }
   | { type: "fixes"; title: string; body: string; items: VideoFix[] }
+  | { type: "prompts"; title: string; body: string; items: { title: string; text: string }[] }
   | { type: "note"; title: string; body: string };
 
 /** A picture in public/images/videos. It opens `url`, or the picture itself when there is none. */
@@ -55,6 +56,135 @@ export type VideoEntry = {
 };
 
 export const videos: VideoEntry[] = [
+  {
+    slug: "reach",
+    opensAt: "2027-01-23T18:30:00+02:00",
+    keyword: "لينك",
+    title: "افتح لـ Claude باب الإنترنت",
+    lead: "رسالة تثبيت Agent Reach و5 طلبات جاهزة، علشان Claude يقرا YouTube وGitHub وReddit بدل ما يقولك مش قادر أفتحه.",
+    message:
+      "أهلًا 👋 دي رسالة تثبيت Agent Reach و5 طلبات جاهزة تجرّبها على Claude:\n{link}\n\nلو وقفت في أي خطوة، ابعتلي هنا.",
+    blocks: [
+      {
+        type: "copy",
+        title: "رسالة التثبيت",
+        body: "افتح Claude Code والصق الرسالة دي. هو اللي هينزّل كل حاجة ويقولك خلص. نفس الرسالة شغّالة مع Codex وCursor.",
+        text: "Install Agent Reach: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md",
+      },
+      {
+        type: "shots",
+        title: "شكلها إيه",
+        items: [
+          {
+            file: "reach-site",
+            width: 1280,
+            height: 800,
+            alt: "صفحة مشروع Agent Reach على GitHub",
+            caption: "المشروع الرسمي على GitHub",
+            url: "https://github.com/Panniantong/Agent-Reach",
+          },
+          {
+            file: "reach-app",
+            width: 1080,
+            height: 1300,
+            alt: "قايمة مواقع، YouTube وGitHub شغّالين والباقي مقفول",
+            caption: "رسم توضيحي من الفيديو",
+          },
+        ],
+      },
+      {
+        type: "steps",
+        title: "من التثبيت لأول طلب",
+        items: [
+          "افتح Claude Code على جهازك والصق رسالة التثبيت.",
+          "هيطلب إذنك قبل ما يشغّل الأوامر. اقرا الأمر ووافق.",
+          "لما يخلص هيعرض تقرير بالمواقع اللي بقت شغّالة.",
+          "عايز Reddit أو X أو Instagram؟ قوله «ضيف Reddit» وسجّل دخولك بنفسك.",
+          "جرّب أول طلب من الخمسة اللي تحت.",
+        ],
+      },
+      {
+        type: "prompts",
+        title: "الخمس طلبات",
+        body: "انسخ الطلب وغيّر اللي بين القوسين.",
+        items: [
+          {
+            title: "لخّص فيديو",
+            text: "اقرا الكلام اللي في الفيديو ده: [لينك YouTube]\nلخّصهولي بالعربي في 5 نقط، وجنب كل نقطة الدقيقة اللي اتقالت فيها. وفي الآخر قولي يستاهل أتفرج عليه كامل ولا لأ، وليه.",
+          },
+          {
+            title: "رأي الناس في منتج",
+            text: "دوّر على Reddit على تجارب ناس استخدمت [اسم المنتج] فعلًا.\nاجمعلي أكتر 3 حاجات بيمدحوها وأكتر 3 شكاوى متكررة، ومع كل واحدة لينك النقاش. لو الآراء قليلة قولي، وما تكمّلش من عندك.",
+          },
+          {
+            title: "تابع منافسك",
+            text: "افتح حساب [اسم الحساب] على Instagram وهات آخر 10 بوستات.\nرتّبهم في جدول حسب التفاعل: الموضوع، النوع، التاريخ، اللايكات والكومنتات. وبعدها قولي إيه المشترك بين أعلى 3، واقترح عليا فكرتين مختلفتين عنه.",
+          },
+          {
+            title: "افهم مشروع",
+            text: "ادخل على مشروع GitHub ده: [لينك المشروع]\nاشرحلي بالعربي بيعمل إيه، ولمين، وإزاي أشغّله خطوة بخطوة. وبص على الـ Issues المفتوحة وقولي أشهر مشكلة ممكن تقابلني.",
+          },
+          {
+            title: "قارن أداتين",
+            text: "قارنلي بين [الأداة الأولى] و[الأداة التانية] لاستخدام [بتعمل بيها إيه].\nارجع لموقعهم الرسمي وGitHub وآراء الناس. اعمل جدول بالسعر والمميزات والعيوب وآخر تحديث، ورشّحلي واحدة بسبب واضح، ومع كل معلومة لينكها.",
+          },
+        ],
+      },
+      {
+        type: "table",
+        title: "إيه شغّال على طول",
+        rows: [
+          ["YouTube", "من غير تسجيل دخول"],
+          ["GitHub", "من غير تسجيل دخول للمشاريع العامة"],
+          ["صفحات الويب", "من غير تسجيل دخول"],
+          ["Reddit", "تضيفه وتسجّل دخول"],
+          ["X وInstagram وFacebook", "تجريبي، بتسجيل دخول، وممكن يقف في أي وقت"],
+        ],
+      },
+      {
+        type: "note",
+        title: "ادخل بحساب تاني",
+        body: "المواقع دي ممكن تقفل أي حساب بيتحرك أوتوماتيك، فاستخدم حساب إضافي مش حسابك الأساسي. وسجّل الدخول بإيدك، وماتكتبش الباسورد في الشات.",
+      },
+      {
+        type: "steps",
+        title: "لو حاجة وقفت",
+        items: [
+          "قول لـ Claude: «حدّث Agent Reach»، لأن المواقع بتتغير والتحديث بيصلّح كتير.",
+          "لو قال إن الأمر مش موجود، اقفل Claude Code وافتحه تاني.",
+          "نزّله من لينك GitHub بس. فيه حزمة بنفس الاسم على PyPI ومش هي المشروع.",
+          "لو مش عايزه: «احذف Agent Reach».",
+        ],
+      },
+      {
+        type: "links",
+        title: "اللينكات الرسمية",
+        items: [
+          {
+            name: "Agent Reach على GitHub",
+            url: "https://github.com/Panniantong/Agent-Reach",
+            note: "الكود كله، مجاني وبرخصة MIT.",
+          },
+          {
+            name: "دليل التثبيت",
+            url: "https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md",
+            note: "الملف اللي Claude بيمشي عليه، لو عايز تقراه قبل ما تثبّت.",
+          },
+        ],
+      },
+      {
+        type: "links",
+        title: "محتاج موقع أو تطبيق لشغلك؟",
+        items: [
+          {
+            name: "كلّمني على واتساب",
+            url: "https://wa.me/201043263308",
+            note: "ابعتلي فكرتك، ونشوف نبدأ منين.",
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "world",
     opensAt: "2027-01-06T18:30:00+02:00",
@@ -1751,6 +1881,16 @@ export const videos: VideoEntry[] = [
     ],
   },
 ];
+
+/** The number of a video, counted from the first one published. */
+export const videoNumber = (slug: string) =>
+  [...videos]
+    .sort((a, b) => a.opensAt.localeCompare(b.opensAt))
+    .findIndex((video) => video.slug === slug) + 1;
+
+/** The first thing the video points to, for the main button of its page. */
+export const videoLink = (video: VideoEntry) =>
+  video.blocks.flatMap((block) => (block.type === "links" ? block.items : []))[0];
 
 /** Checked on every visit, so a page opens by itself. The development server shows them all. */
 export const isLive = (video: VideoEntry) =>

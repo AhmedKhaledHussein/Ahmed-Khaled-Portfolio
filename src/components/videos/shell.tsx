@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/cinema/logo";
-import { profile } from "@/data/site";
+import { seoUrl } from "@/config/seo";
+import { Pixels } from "./pixels";
 
 /** Frame shared by the pages under /videos: Arabic only, and separate from the portfolio page. */
 export function VideosShell({ children }: { children: ReactNode }) {
@@ -11,27 +12,15 @@ export function VideosShell({ children }: { children: ReactNode }) {
         تخطي إلى المحتوى
       </a>
       <header className="v-top">
+        <Link to="/videos" dir="ltr">
+          {seoUrl("/videos").replace("https://", "")}
+        </Link>
         <a href="/" aria-label="أحمد خالد، الموقع الرئيسي">
           <Logo />
-          <b>أحمد خالد</b>
         </a>
-        <Link to="/videos">كل الفيديوهات</Link>
       </header>
       <main id="main">{children}</main>
-      <footer className="v-end">
-        <div>
-          <p className="v-end__title">تابعني للمزيد</p>
-          <p>كل فيديو جديد، حاجته بتنزل هنا.</p>
-        </div>
-        <div className="v-end__links">
-          <a className="v-button" href={profile.instagram.url} target="_blank" rel="noreferrer">
-            تابعني على Instagram
-          </a>
-          <a className="v-link" href="/">
-            شوف شغلي
-          </a>
-        </div>
-      </footer>
+      <Pixels />
     </div>
   );
 }
